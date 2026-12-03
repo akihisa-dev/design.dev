@@ -6,6 +6,8 @@
 
 テーマは `designs/<theme-id>/` にまとまります。各テーマの `README.md` から素材を開けます。操作できるプレビューがある場合は、同じ `README.md` に起動手順を記します。
 
+- [OpenAI — A question in sound](designs/openai-sound-study/README.md)
+
 ## ライセンス
 
 このプロジェクトのコードとオリジナルのデザイン素材には、[MITライセンス](LICENSE)を適用します。再配布する際は、著作権表示とライセンス文を添えてください。
