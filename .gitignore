@@ -1,0 +1,13 @@
+# ローカル設定と認証ファイル
+.env
+.env.*
+!.env.example
+.envrc
+.aws/
+.ssh/
+*.pem
+*.p12
+*.pfx
+id_ed25519
+id_ecdsa
+id_rsa
