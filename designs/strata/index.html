@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strata — 山の風景を描く壁紙メーカー | design.dev</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="shelf.css">
+  <script defer src="icons.js"></script>
+  <script defer src="landscape.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="../../board/board.js"></script>
+  <script defer src="components.js"></script>
+  <script defer src="shelf.js"></script>
+</head>
+<body data-theme="strata" data-scene="lake">
+  <main>
+    <header id="overview">
+      <div class="scene" role="img"><canvas></canvas></div>
+      <div class="wrap hero">
+        <div>
+          <div class="signature" lang="en"><img src="mark.svg" width="42" height="42" alt="">Wallpaper Studio</div>
+          <h1 lang="en">Strata</h1>
+          <p>山の風景を描く壁紙メーカー</p>
+        </div>
+        <div class="hero-tools">
+          <a href="#actions">壁紙をつくる <span data-glyph="arrow-down"></span></a>
+          <div id="modes"></div>
+        </div>
+      </div>
+    </header>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
+  </main>
+
+  <template id="controls-template">
+    <div class="studio">
+      <div class="group" id="actions">
+        <h3>構図の調整</h3>
+        <div class="easel">
+          <div class="proof" role="group" aria-label="光源の位置">
+            <canvas width="1280" height="720" role="img"></canvas>
+            <button id="sun" aria-describedby="position-help" aria-controls="axes" aria-expanded="false" type="button"></button>
+          </div>
+          <div class="coordinates">
+            <p id="position-help">光源をドラッグ、または矢印キーで移動</p>
+            <button id="position" aria-controls="axes" aria-expanded="false"></button>
+          </div>
+          <div id="axes" hidden></div>
+          <div class="tools">
+            <button id="undo" aria-label="元に戻す" title="元に戻す" data-glyph="undo"></button>
+            <button id="redo" aria-label="やり直す" title="やり直す" data-glyph="redo"></button>
+            <button id="reset" aria-label="この風景を初期設定に戻す" title="初期設定に戻す" data-glyph="reset"></button>
+            <button class="btn secondary" id="shuffle"><span data-glyph="shuffle"></span>山を描き直す</button>
+            <button class="btn" data-file-scene><span data-glyph="save"></span>保存</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings">
+        <div class="group" id="inputs">
+          <h3>空と山の調整</h3>
+          <div class="readout">空の配色<span id="sky-name"></span></div>
+          <div id="skies" role="group" aria-label="空の配色"></div>
+          <div class="adjustments"></div>
+          <div class="layers" role="group" aria-label="表示する要素">
+            <label><input type="checkbox" data-layer="forest"><span data-glyph="trees"></span>樹木</label>
+            <label><input type="checkbox" data-layer="birds"><span data-glyph="birds"></span>鳥</label>
+            <label><input type="checkbox" data-layer="grain"><span data-glyph="grain"></span>紙の質感</label>
+          </div>
+        </div>
+        <div class="group" id="navigation">
+          <h3>風景の切り替え</h3>
+          <div class="prints" role="group" aria-label="風景を選ぶ"></div>
+        </div>
+      </div>
+    </div>
+    <div class="group" id="feedback">
+      <h3>PNG書き出し</h3>
+      <div class="formats"></div>
+      <p id="file-status" role="status"></p>
+      <dialog id="export" aria-labelledby="export-title">
+        <form novalidate>
+          <h4 id="export-title"></h4>
+          <div class="print-preview"><canvas role="img"></canvas></div>
+          <p id="dimensions"></p>
+          <label for="filename">ファイル名</label>
+          <div class="file-field">
+            <input type="text" id="filename" required aria-describedby="file-error" autocomplete="off" class="field">
+            <span>.png</span>
+          </div>
+          <p role="alert" id="file-error"></p>
+          <div class="export-actions">
+            <button type="button" class="btn secondary">キャンセル</button>
+            <button type="submit" class="btn">ダウンロード</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </template>
+
+  <template id="example-template">
+    <div class="device-menu">
+      <h3>ロック画面</h3>
+      <label><input type="checkbox" id="clock" checked>時計を表示</label>
+    </div>
+    <div class="devices">
+      <div class="monitor">
+        <div class="screen"><canvas width="1280" height="720" role="img"></canvas><span>09:41</span></div>
+        <button data-export="desktop"><span data-glyph="download"></span>PC用を保存</button>
+      </div>
+      <div class="phone">
+        <div class="screen"><canvas width="540" height="960" role="img"></canvas><span>09:41</span></div>
+        <button data-export="phone"><span data-glyph="download"></span>スマホ用を保存</button>
+      </div>
+    </div>
+    <p class="example-note">時計は書き出す画像に含まれません。</p>
+  </template>
+</body>
+</html>
