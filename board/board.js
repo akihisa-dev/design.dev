@@ -236,11 +236,43 @@
     const css = [...new Set(names)].map(name => '  --' + name + ': ' + value(name) + ';').join('\n');
     copy(':root {\n' + css + '\n}', 'CSS');
   };
-  if (t.paletteMarkup) {
+  const html = document.documentElement;
+  const chroma = root.dataset.theme === 'chroma';
+  const embedded = window.parent !== window;
+  const initial = root.dataset.theme === 'nook' || chroma ? 'dark' : 'light';
+  const modeButton = document.createElement('button');
+  if (!embedded && !chroma) {
+    modeButton.className = 'board-mode';
+    modeButton.setAttribute('aria-label', 'ダークモード');
+    modeButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>';
+    find('.index-nav').append(modeButton);
+    modeButton.onclick = () => setMode(html.dataset.appearance === 'dark' ? 'light' : 'dark');
+  }
+  function setMode(mode) {
+    if (chroma && root.dataset.scene !== mode) {
+      find('#modes [data-mode="' + mode + '"]').click();
+      return;
+    }
+    html.dataset.appearance = mode;
+    modeButton.setAttribute('aria-pressed', mode === 'dark');
+    modeButton.title = mode === 'dark' ? 'ライトに切り替え' : 'ダークに切り替え';
+    find('.pairs').innerHTML = roles.map(pair).join('');
+  }
+  if (chroma) {
     document.addEventListener('scenechange', () => {
       find('.scales').innerHTML = t.paletteMarkup();
-      find('.pairs').innerHTML = roles.map(pair).join('');
+      setMode(root.dataset.scene);
+      if (embedded) parent.postMessage({ boardTheme: root.dataset.scene }, '*');
     });
+  }
+  setMode(initial);
+  if (embedded) {
+    window.addEventListener('message', event => {
+      const mode = event.data?.boardTheme;
+      if (event.source === parent && (mode === 'light' || mode === 'dark')) setMode(mode);
+    });
+    parent.postMessage({ boardReady: true }, '*');
   }
   document.addEventListener('click', event => {
     const button = event.target.closest('[data-color]');

@@ -35,7 +35,7 @@ function changeView(layout, dark) {
   setPreferences(layout, dark);
   // File URLs can restrict query changes. Keep the choice on the history entry too.
   const url = new URL(location.href);
-  if (url.protocol !== 'file:') url.search = new URL(pageFor()).search;
+  if (url.protocol !== 'file:') url.search = new URL(pageFor(projects[selected])).search;
   history.replaceState({ layout, dark }, '', url);
 }
 
@@ -82,6 +82,30 @@ function showProject(index) {
   frame.title = project.name;
   // Keep comparisons on the same section, including links copied from the viewer.
   const section = /^#[a-z-]+$/.test(location.hash) ? location.hash : '';
+  // Keep the board alive during a switch, including its edits and playback.
+  next.before(theme);
+  theme.hidden = false;
+  const origin = location.protocol === 'file:' ? '*' : location.origin;
+  function sendTheme() {
+    const dark = document.documentElement.classList.contains('dark');
+    frame.contentWindow.postMessage({ boardTheme: dark ? 'dark' : 'light' }, origin);
+  }
+  function syncViewer(dark) {
+    changeView(gallery.dataset.layout, dark);
+    document.querySelector('#back').href = pageFor();
+    const hash = next.hash;
+    next.href = pageFor(following) + hash;
+  }
+  theme.onclick = () => {
+    syncViewer(!document.documentElement.classList.contains('dark'));
+    sendTheme();
+  };
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || (origin !== '*' && event.origin !== origin)) return;
+    if (event.data?.boardReady) sendTheme();
+    const mode = event.data?.boardTheme;
+    if (mode === 'dark' || mode === 'light') syncViewer(mode === 'dark');
+  });
   frame.src = project.source + section;
   next.hash = section;
   frame.addEventListener('load', () => {
