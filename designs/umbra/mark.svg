@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" fill="#010910">
+  <title>Umbra</title>
+  <defs>
+    <g id="arc">
+      <circle cy="-45" r="4.8"/>
+      <circle cy="-34" r="3.7"/>
+      <circle cy="-24.5" r="2.6"/>
+      <circle cy="-17" r="1.5"/>
+    </g>
+    <g id="quadrant">
+      <use href="#arc"/>
+      <use href="#arc" transform="rotate(15)"/>
+      <use href="#arc" transform="rotate(30)"/>
+      <use href="#arc" transform="rotate(45)"/>
+      <use href="#arc" transform="rotate(60)"/>
+      <use href="#arc" transform="rotate(75)"/>
+    </g>
+  </defs>
+  <use href="#quadrant"/>
+  <use href="#quadrant" transform="rotate(90)"/>
+  <use href="#quadrant" transform="rotate(180)"/>
+  <use href="#quadrant" transform="rotate(270)"/>
+</svg>

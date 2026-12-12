@@ -7,6 +7,7 @@
 テーマは `designs/<theme-id>/` にまとまります。各テーマの `README.md` から素材を開けます。操作できるプレビューがある場合は、同じ `README.md` に起動手順を記します。
 
 - [OpenAI — A question in sound](designs/openai-sound-study/README.md)
+- [Umbra — 静かな空に、異変を告げる赤。](designs/umbra/README.md)
 
 ## ライセンス
 
