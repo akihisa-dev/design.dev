@@ -1,32 +1,43 @@
 (() => {
   const host = document.getElementById('records');
-  const sound = document.body.dataset.theme === 'sound';
   const icon = window.boardIcon;
-  const title = sound ? '波形の保存履歴' : 'ログイン履歴';
-  const columns = sound ? ['波形名', '周波数', '音域', '保存日時'] : ['端末', '地域', '状態', 'ログイン日時'];
-  const choices = sound ? ['すべて', '低音', '中音', '高音'] : ['すべて', '未確認', '確認済み'];
-  const searchLabel = sound ? '波形名・周波数' : '端末・地域';
-  const rows = (sound ? [
-    ['ピアノ A4', '440 Hz', 2, '12/09 14:32'],
-    ['フルート C6', '1047 Hz', 3, '12/09 11:08'],
-    ['ベース E2', '82 Hz', 1, '12/08 16:45'],
-    ['ギター B3', '247 Hz', 2, '12/08 10:00'],
-    ['ベル A6', '1760 Hz', 3, '12/07 17:12'],
-    ['チェロ C2', '65 Hz', 1, '12/07 12:00'],
-    ['ピアノ C4', '262 Hz', 2, '12/06 15:24'],
-    ['ベース A1', '55 Hz', 1, '12/05 13:09'],
-    ['シンセ C7', '2093 Hz', 3, '12/05 09:08'],
-  ] : [
-    ['MacBook Pro', '東京', 1, '12/09 02:14'],
-    ['iPhone', '横浜', 2, '12/08 19:32'],
-    ['Windows PC', '大阪', 2, '12/08 13:06'],
-    ['iPad', '京都', 1, '12/07 10:52'],
-    ['MacBook Air', '仙台', 2, '12/06 21:00'],
-    ['iPhone', '札幌', 2, '12/06 10:42'],
-    ['Windows PC', '東京', 1, '12/05 16:35'],
-    ['iPad', '福岡', 2, '12/05 15:11'],
-    ['MacBook Pro', '大阪', 2, '12/04 14:29'],
-  ]).map(([name, detail, group, date], id) => ({ name, detail, group, date, id }));
+  const data = window.boardTheme.records ?? (document.body.dataset.theme === 'sound' ? {
+    title: '波形の保存履歴',
+    columns: ['波形名', '周波数', '音域', '保存日時'],
+    rowIcon: 'wave',
+    groups: ['低音', '中音', '高音'].map(name => ({ name, icon: 'wave', highlight: true })),
+    rows: [
+      ['ピアノ A4', '440 Hz', 2, '12/09 14:32'],
+      ['フルート C6', '1047 Hz', 3, '12/09 11:08'],
+      ['ベース E2', '82 Hz', 1, '12/08 16:45'],
+      ['ギター B3', '247 Hz', 2, '12/08 10:00'],
+      ['ベル A6', '1760 Hz', 3, '12/07 17:12'],
+      ['チェロ C2', '65 Hz', 1, '12/07 12:00'],
+      ['ピアノ C4', '262 Hz', 2, '12/06 15:24'],
+      ['ベース A1', '55 Hz', 1, '12/05 13:09'],
+      ['シンセ C7', '2093 Hz', 3, '12/05 09:08'],
+    ],
+  } : {
+    title: 'ログイン履歴',
+    columns: ['端末', '地域', '状態', 'ログイン日時'],
+    rowIcon: 'monitor',
+    groups: [{ name: '未確認', icon: 'alert', highlight: true }, { name: '確認済み', icon: 'check' }],
+    rows: [
+      ['MacBook Pro', '東京', 1, '12/09 02:14'],
+      ['iPhone', '横浜', 2, '12/08 19:32'],
+      ['Windows PC', '大阪', 2, '12/08 13:06'],
+      ['iPad', '京都', 1, '12/07 10:52'],
+      ['MacBook Air', '仙台', 2, '12/06 21:00'],
+      ['iPhone', '札幌', 2, '12/06 10:42'],
+      ['Windows PC', '東京', 1, '12/05 16:35'],
+      ['iPad', '福岡', 2, '12/05 15:11'],
+      ['MacBook Pro', '大阪', 2, '12/04 14:29'],
+    ],
+  });
+  const { title, columns, groups, rowIcon } = data;
+  const choices = ['すべて', ...groups.map(group => group.name)];
+  const searchLabel = columns.slice(0, 2).join('・');
+  const rows = data.rows.map(([name, detail, group, date], id) => ({ name, detail, group, date, id }));
 
   host.innerHTML = `
     <section class="group" id="data">
@@ -87,12 +98,11 @@
   let loading = false;
 
   function rowView({ name, detail, date, group, id }) {
-    const alert = !sound && group === 1;
-    const symbol = sound ? 'wave' : alert ? 'alert' : 'check';
+    const badge = groups[group - 1];
     const [day, time] = date.split(' ');
     return `<tr>
-      <td><div class="rec-name"><span>${icon(sound ? 'wave' : 'monitor')}</span><div>${name}<small>${detail}</small></div></div></td>
-      <td><span class="rec-badge${alert || sound ? ' rec-highlight' : ''}">${icon(symbol)}${choices[group]}</span></td>
+      <td><div class="rec-name"><span>${icon(rowIcon)}</span><div>${name}<small>${detail}</small></div></div></td>
+      <td><span class="rec-badge${badge.highlight ? ' rec-highlight' : ''}">${badge.icon ? icon(badge.icon) : ''}${badge.name}</span></td>
       <td>${day} <span>${time}</span></td>
       <td><button data-row="${id}" aria-label="${name} ${date} の詳細" aria-haspopup="dialog">${icon('chevron-right')}</button></td>
     </tr>`;

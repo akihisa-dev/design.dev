@@ -87,6 +87,9 @@ sup {
 
 /* Each cover keeps its own type and colors in both gallery themes. */
 .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 54px clamp(22px, 2.2vw, 36px); }
+@media (min-width: 1060px) {
+  .works:has(> li:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -113,6 +116,8 @@ sup {
 }
 .cover span { display: flex; gap: .2em; align-items: center; }
 .cover span img { width: .8em; height: .8em; }
+.cover .axis { font-size: 8cqw; line-height: 1; letter-spacing: -.06em; font-weight: 500; color: #F4F5F9; }
+.cover .axis img { filter: invert(1); }
 .cover .umbra { font: 400 8.5cqw/1 "Times New Roman", serif; letter-spacing: -.05em; }
 .cover .sound { font-size: 7.6cqw; line-height: 1; letter-spacing: -.055em; font-weight: 500; color: #0B1635; }
 .caption h2 {
@@ -188,7 +193,7 @@ iframe { width: 100%; height: 100%; border: none; color-scheme: light; }
   #works { padding-top: 42px; }
   .heading { margin-bottom: 30px; }
 }
-@media (max-width: 1010px) {
+@media (max-width: 1240px) {
   .works[data-layout="grid"] .project { row-gap: 14px; }
   .works[data-layout="grid"] .caption { display: contents; }
   .works[data-layout="grid"] .caption p { grid-row: 3; grid-column: 1/-1; margin-top: -9px; }

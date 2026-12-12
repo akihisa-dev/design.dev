@@ -1,9 +1,9 @@
 (() => {
   const root = document.querySelector('#controls');
-  const sound = document.body.dataset.theme === 'sound';
   const icon = window.boardIcon;
-  const name = sound ? '波形の表示設定' : 'ログイン通知';
-  const description = sound ? '音の高さを波の間隔で表示' : '新しい端末からのログインを通知';
+  const defaults = window.boardTheme.controls ?? (document.body.dataset.theme === 'sound'
+    ? { name: '波形の表示設定', description: '音の高さを波の間隔で表示' }
+    : { name: 'ログイン通知', description: '新しい端末からのログインを通知' });
   const get = id => root.querySelector('#ctl-' + id);
 
   root.innerHTML = `
@@ -37,12 +37,12 @@
         <div class="ctl-stack">
           <div>
             <label for="ctl-name" class="sample-label">設定名（必須）</label>
-            <input class="field" id="ctl-name" name="title" value="${name}" maxlength="32" required placeholder="設定名を入力" aria-describedby="ctl-error">
+            <input class="field" id="ctl-name" name="title" maxlength="32" required placeholder="設定名を入力" aria-describedby="ctl-error">
             <p id="ctl-error" role="alert"></p>
           </div>
           <div>
             <label class="sample-label" for="ctl-description">説明</label>
-            <textarea class="field" id="ctl-description" name="description" maxlength="80" rows="3" placeholder="補足を入力" aria-describedby="ctl-counter">${description}</textarea>
+            <textarea class="field" id="ctl-description" name="description" maxlength="80" rows="3" placeholder="補足を入力" aria-describedby="ctl-counter"></textarea>
             <div id="ctl-counter"></div>
           </div>
           <div class="ctl-split">
@@ -199,6 +199,8 @@
   const form = get('form');
   const title = get('name');
   const notes = get('description');
+  title.defaultValue = defaults.name;
+  notes.defaultValue = defaults.description;
   let saved = new FormData(form);
   function log(text) {
     const history = get('history');

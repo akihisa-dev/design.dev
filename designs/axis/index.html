@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axis — 図形ポスターの編集と書き出し | design.dev</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="../../board/controls.css">
+  <link rel="stylesheet" href="../../board/records.css">
+  <link rel="stylesheet" href="board.css">
+  <script src="../../board/icons.js" defer></script>
+  <script src="board.js" defer></script>
+  <script src="samples.js" defer></script>
+  <script src="../../board/board.js" defer></script>
+  <script src="orbit.js" defer></script>
+  <script src="layers.js" defer></script>
+  <script src="symmetry.js" defer></script>
+  <script src="poster.js" defer></script>
+  <script src="../../board/controls.js" defer></script>
+  <script src="../../board/records.js" defer></script>
+</head>
+<body data-theme="axis" data-scene="orbit">
+  <main>
+    <header id="overview">
+      <div class="scene" role="img" aria-label="同心円と楕円を重ねた軌道図">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="wrap hero">
+        <div class="signature" lang="en">
+          <img src="mark.svg" width="36" height="36" alt="">Poster System
+          <span id="series">01 / Orbit</span>
+        </div>
+        <div class="intro">
+          <h1 lang="en">Axis</h1>
+          <p>図形ポスターの編集と書き出し</p>
+          <a href="#example">ポスターを編集<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M4 17h13V4"/></svg></a>
+        </div>
+        <div id="modes"></div>
+      </div>
+    </header>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
+  </main>
+  <template id="editor">
+    <div class="studio">
+      <div class="proof">
+        <canvas id="poster" width="1440" height="2000" role="img" aria-label="ポスターのプレビュー"></canvas>
+      </div>
+      <div class="settings">
+        <h3>ポスターの編集</h3>
+        <div id="designs" role="group" aria-label="図案"></div>
+        <fieldset class="titles">
+          <legend class="sample-label">見出し</legend>
+          <input class="field" aria-label="見出しの1行目" maxlength="26" placeholder="1行目">
+          <input class="field" aria-label="見出しの2行目" maxlength="26" placeholder="2行目">
+        </fieldset>
+        <div class="format" role="group" aria-label="画像のサイズ">
+          <button data-height="2000" aria-pressed="true">縦長<small>1440 × 2000 px</small></button>
+          <button data-height="1440" aria-pressed="false">正方形<small>1440 × 1440 px</small></button>
+        </div>
+        <div class="options">
+          <label><input type="checkbox" id="grid" checked>方眼</label>
+          <label><input type="checkbox" id="signature" checked>ロゴ</label>
+        </div>
+        <div class="export">
+          <button class="btn" id="download">PNGを保存</button>
+          <button class="btn secondary" id="reset">初期値に戻す</button>
+        </div>
+        <p id="export-message" role="status"></p>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

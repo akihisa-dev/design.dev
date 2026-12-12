@@ -2,6 +2,7 @@
   color-scheme: light;
   --mono: "SFMono-Regular", Menlo, Consolas, monospace;
   --control-height: 44px;
+  --button-radius: 100px;
   --transition: 160ms;
   --border: color-mix(in srgb, var(--muted) 74%, var(--surface));
   --danger: #AA2534;
@@ -37,7 +38,7 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--primary);
   color: var(--on-primary);
   border: 1px solid transparent;
-  border-radius: 100px;
+  border-radius: var(--button-radius);
   font: 500 14px/1.4 var(--sans);
   text-decoration: none;
 }

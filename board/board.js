@@ -83,7 +83,7 @@
       ${[4, 8, 12, 16, 24, 32, 48, 64].map(n => `<code><i style="height:${n}px"></i>${n}</code>`).join('')}
     </div></div>
     <div><h3 class="sample-label">角丸（px）</h3><div class="corners">
-      ${[[value('field-radius'), '入力欄'], [value('radius'), 'カード'], ['100px', 'ボタン']].map(([n, label]) =>
+      ${[[value('field-radius'), '入力欄'], [value('radius'), 'カード'], [value('button-radius'), 'ボタン']].map(([n, label]) =>
         `<div><i style="border-radius:${n}"></i>${label} <code>${n.slice(0,-2)}</code></div>`).join('')}
     </div></div>
     <dl class="metrics">
@@ -97,7 +97,7 @@
   const components = `<nav class="component-links" aria-label="コンポーネントの種類">
     ${groups.map(([id,name]) => `<a href="#${id}">${name}${icon('arrow-down')}</a>`).join('')}
   </nav><div id="controls"></div><div id="records"></div>`;
-  const example = `<div class="example-panel"><h3>${t.example}</h3>${modes}</div>
+  const example = t.exampleMarkup ?? `<div class="example-panel"><h3>${t.example}</h3>${modes}</div>
   <div class="example-screen">
     <canvas class="example-image" width="960" height="520" aria-hidden="true"></canvas>
     <article class="example-card" aria-label="${t.example}カード">
@@ -160,7 +160,7 @@
     const y = Math.max(0, Math.min(canvas.height - h, canvas.height * .59 - h / 2));
     ctx.drawImage(canvas, x, y, w, h, 0, 0, thumbnail.width, thumbnail.height);
   }
-  document.addEventListener('scenepaint', preview);
+  if (thumbnail) document.addEventListener('scenepaint', preview);
   function updateScene() {
     const mode = root.dataset.scene;
     const quiet = mode === 'quiet';
@@ -169,6 +169,8 @@
       button.setAttribute('aria-pressed', mode === button.dataset.mode);
     }
     find('.scene').setAttribute('aria-label', t.imageLabel[mode]);
+    // Custom examples share the switches and render on scenechange.
+    if (!card) return;
     card.classList.toggle('is-acknowledged', changed);
     find('.summary small').textContent = sound ? (changed ? '保存済み' : '未保存')
       : quiet ? '平常' : changed ? '検知・確認済み' : '検知・未確認';
@@ -184,16 +186,16 @@
     button.addEventListener('click', () => {
       root.dataset.scene = button.dataset.mode;
       updateScene();
-      if (!sound) preview();
+      if (thumbnail && !sound) preview();
       document.dispatchEvent(new Event('scenechange'));
     });
   }
-  details.addEventListener('click', () => {
+  details?.addEventListener('click', () => {
     info.hidden = !info.hidden;
     details.setAttribute('aria-expanded', !info.hidden);
     details.firstChild.textContent = info.hidden ? '詳細を見る' : '詳細を閉じる';
   });
-  ack.addEventListener('click', () => {
+  ack?.addEventListener('click', () => {
     const mode = root.dataset.scene;
     if (!done.delete(mode)) done.add(mode);
     updateScene();
