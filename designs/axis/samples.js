@@ -1,9 +1,6 @@
 (() => {
   const theme = window.boardTheme;
-  theme.controls = {
-    name: 'ポスターの共有設定',
-    description: '制作中のポスターの保存期間と共有範囲を指定',
-  };
+  theme.groupLabels = ['図形の操作', '変形とレイヤー', '図案の選択', '出力確認', '制作履歴'];
 
   // One portrait and one square sample per poster, independent of actual exports.
   const dates = [

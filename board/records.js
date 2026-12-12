@@ -35,13 +35,14 @@
     ],
   });
   const { title, columns, groups, rowIcon } = data;
+  const onRender = data.onRender ?? window.boardTheme.onRecordsRender;
   const choices = ['すべて', ...groups.map(group => group.name)];
   const searchLabel = columns.slice(0, 2).join('・');
   const rows = data.rows.map(([name, detail, group, date], id) => ({ name, detail, group, date, id }));
 
   host.innerHTML = `
     <section class="group" id="data">
-      <h3>データ表示</h3>
+      <h3>${window.boardTheme.groupLabels?.[4] ?? 'データ表示'}</h3>
       <div class="rec-toolbar">
         <h4>${title}</h4>
         <label class="rec-search">${icon('search')}<input class="field" type="search" aria-label="${searchLabel}で検索" placeholder="${searchLabel}"></label>
@@ -75,7 +76,7 @@
         </div>
       </div>
       <dialog class="rec-drawer" aria-labelledby="rec-title">
-        <form method="dialog"><button class="btn secondary icon-only" aria-label="詳細を閉じる" autofocus>${icon('close')}</button></form>
+        <form method="dialog"><button class="btn secondary icon-only" aria-label="詳細を閉じる">${icon('close')}</button></form>
         <h4 id="rec-title">${title}の詳細</h4>
         <dl></dl>
       </dialog>
@@ -140,6 +141,7 @@
     previous.disabled = !page;
     next.disabled = offset + size >= count;
     pages.querySelector('span').textContent = `${page + 1} / ${Math.ceil(count / size)}`;
+    if (!loading) onRender?.(body);
   }
 
   function filter(index) {
@@ -189,4 +191,9 @@
     drawer.showModal();
   });
   render();
+  window.boardTheme.bindStatus?.((id, nextGroup) => {
+    if (!rows[id] || !groups[nextGroup - 1] || rows[id].group === nextGroup) return;
+    rows[id].group = nextGroup;
+    filter(group);
+  });
 })();

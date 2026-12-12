@@ -102,7 +102,29 @@ body:not([data-scene="layers"]) .signature img { filter: invert(1); }
 .swatch span { height: clamp(90px, 10vw, 148px); }
 .swatch small { padding-right: 4px; }
 .symbols { gap: 0; border: solid var(--line); border-width: 1px 0 0 1px; }
-.symbols button { border: solid var(--line); border-width: 0 1px 1px 0; }
+.symbols button {
+  position: relative;
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+  padding-block: 22px 14px;
+}
+.symbols button::before, .symbols button::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: solid var(--silver);
+  transition: width .16s, height .16s;
+}
+.symbols button::before { inset: 6px auto auto 6px; border-width: 1px 0 0 1px; }
+.symbols button::after { inset: auto 6px 6px auto; border-width: 0 1px 1px 0; }
+.symbols button:is(:hover, :focus-visible) { background: var(--carbon); color: var(--paper); }
+.symbols button:focus-visible { outline-offset: -3px; outline-color: var(--paper); }
+.symbols button:is(:hover, :focus-visible) small { color: inherit; }
+.symbols button:is(:hover, :focus-visible)::before,
+.symbols button:is(:hover, :focus-visible)::after { width: 26%; height: 26%; }
+.symbols button:active { background: var(--ink); }
+.symbols button:active::before, .symbols button:active::after { width: calc(100% - 12px); height: calc(100% - 12px); }
 .studio { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 88px); }
 .proof {
   display: grid;

@@ -6,7 +6,7 @@
   const find = selector => document.querySelector(selector);
   const styles = getComputedStyle(document.documentElement);
   const value = name => styles.getPropertyValue('--' + name).trim();
-  const colors = t.colors.map(([name, use]) => ({ name, use, hex: value(name.toLowerCase()) }));
+  const colors = (t.colors ?? []).map(([name, use]) => ({ name, use, hex: value(name.toLowerCase()) }));
   const roles = [
     ['ink', '本文'], ['muted', '補足'], ['on-primary', '主要ボタン', 'primary'],
     ['ink', '選択面', 'soft'], ['accent', '強調'], ['success', '完了'],
@@ -20,16 +20,20 @@
     });
     return .2126 * r + .7152 * g + .0722 * b;
   }
+  function contrast(fg, bg) {
+    const a = luminance(fg), b = luminance(bg);
+    return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+  }
+  window.boardContrast = contrast;
   function pair([token, label, background = 'surface']) {
     const fg = value(token), bg = value(background);
-    const a = luminance(fg), b = luminance(bg);
-    const ratio = ((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2);
+    const ratio = contrast(fg, bg);
     return `<div class="pair">
       <span aria-hidden="true" style="color:${fg};background:${bg}">Aa</span>
       <b>${label}</b><div>
         <button data-color="${fg}" aria-label="${label}の文字色 ${fg} をコピー">${fg}</button> /
         <button data-color="${bg}" aria-label="${label}の背景色 ${bg} をコピー">${bg}</button>
-      </div><code>${ratio}:1</code>
+      </div><code>${t.ratioMarkup ? t.ratioMarkup({ fg, bg, ratio, label }) : ratio.toFixed(2) + ':1'}</code>
     </div>`;
   }
   const sections = [
@@ -55,17 +59,17 @@
     ${Object.entries(t.scenes).map(([key, name]) => `<button data-mode="${key}">${name}</button>`).join('')}
   </div>`;
   const nav = sections.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('');
-  const palette = `<div class="swatches" style="--swatches:${colors.length}">
+  const swatches = t.paletteMarkup ? `<div class="scales">${t.paletteMarkup()}</div>` : `<div class="swatches" style="--swatches:${colors.length}">
     ${colors.map(c => `<button class="swatch" data-color="${c.hex}" aria-label="${c.name} ${c.hex} をコピー">
       <span style="background:${c.hex}"></span><b>${c.name}</b><code>${c.hex}</code><small>${c.use}</small>
     </button>`).join('')}
-  </div>
-  <div class="contrast">
+  </div>`;
+  const palette = swatches + `<div class="contrast">
     <h3>コントラスト比</h3>
     <span class="sample-label">文字色 / 背景色</span>
   </div>
   <div class="pairs">${roles.map(pair).join('')}</div>`;
-  const type = `<div class="type-grid">
+  const type = t.typeMarkup ?? `<div class="type-grid">
     <div class="faces">
       <div><span>Aa</span><b>${t.display}</b><small>英字見出し</small></div>
       <div><span>あ</span><b>ヒラギノ角ゴ</b><small>本文・操作</small></div>
@@ -89,13 +93,13 @@
     <dl class="metrics">
       <div><dt>標準ボタンの高さ</dt><dd>44 px</dd></div>
       <div><dt>本文の最大幅</dt><dd>1,200 px</dd></div>
-      <div><dt>ボタンの色変化</dt><dd>160 ms</dd></div>
+      <div><dt>ボタンの色変化</dt><dd>${value('transition').replace('ms', ' ms')}</dd></div>
     </dl>
   </div>`;
   const icons = `<div class="symbols">${window.boardIcons.map(name =>
     `<button data-icon="${name}" aria-label="${name} のSVGをコピー" title="${name}">${icon(name)}<small>${name}</small></button>`).join('')}</div>`;
   const components = `<nav class="component-links" aria-label="コンポーネントの種類">
-    ${groups.map(([id,name]) => `<a href="#${id}">${name}${icon('arrow-down')}</a>`).join('')}
+    ${groups.map(([id,name], i) => `<a href="#${id}">${t.groupLabels?.[i] ?? name}${icon('arrow-down')}</a>`).join('')}
   </nav><div id="controls"></div><div id="records"></div>`;
   const example = t.exampleMarkup ?? `<div class="example-panel"><h3>${t.example}</h3>${modes}</div>
   <div class="example-screen">
@@ -108,13 +112,14 @@
       </div>
       <dl id="example-info" hidden></dl>
     </article>
-  </div><p class="example-note">${sound ? '波形はページを開いている間だけ保存されます。音は再生されません。' : '履歴は架空のデータです。確認済みにしても履歴は残ります。'}</p>`;
+  </div><p class="example-note">${sound ? '波形はページを開いている間だけ保存されます。この画面例では音は再生されません。' : '履歴は架空のデータです。確認済みにしても履歴は残ります。'}</p>`;
   const usage = `<dl class="guidance">${t.rules.map(([term, text]) =>
     `<div><dt>${term}</dt><dd>${text}</dd></div>`).join('')}</dl>
     <div class="resources">
       <a class="btn secondary" href="mark.svg" download="${t.name}-mark.svg">${icon('download')}シンボル SVG</a>
       <a class="btn secondary" href="${sound ? 'study' : 'board'}.css" download="${t.name}.css">${icon('download')}テーマ CSS</a>
       <a class="btn secondary" href="../../board/base.css" download>${icon('download')}基本部品 CSS</a>
+      <a class="btn secondary" href="components.css" download="${t.name}-components.css">${icon('download')}専用部品 CSS</a>
     </div>`;
 
   find('#modes').innerHTML = modes;
@@ -199,6 +204,7 @@
     const mode = root.dataset.scene;
     if (!done.delete(mode)) done.add(mode);
     updateScene();
+    document.dispatchEvent(new Event('examplechange'));
   });
   updateScene();
 
@@ -223,12 +229,23 @@
       field.select();
     }
   }
-  const names = [...colors.map(c => c.name.toLowerCase()), 'surface', 'soft', 'primary', 'line', 'focus', ...roles.map(([name]) => name)];
-  const css = [...new Set(names)].map(name => '  --' + name + ': ' + value(name) + ';').join('\n');
-  find('#copy-all').onclick = () => copy(':root {\n' + css + '\n}', 'CSS');
-  for (const button of document.querySelectorAll('[data-color]')) {
-    button.onclick = () => copy(button.dataset.color, button.dataset.color);
+  window.boardCopy = copy;
+  const names = [...colors.map(c => c.name.toLowerCase()), ...(t.extraTokens ?? []),
+    'surface', 'soft', 'primary', 'line', 'focus', ...roles.map(([name]) => name)];
+  find('#copy-all').onclick = () => {
+    const css = [...new Set(names)].map(name => '  --' + name + ': ' + value(name) + ';').join('\n');
+    copy(':root {\n' + css + '\n}', 'CSS');
+  };
+  if (t.paletteMarkup) {
+    document.addEventListener('scenechange', () => {
+      find('.scales').innerHTML = t.paletteMarkup();
+      find('.pairs').innerHTML = roles.map(pair).join('');
+    });
   }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-color]');
+    if (button) copy(button.dataset.color, button.dataset.color);
+  });
   for (const button of document.querySelectorAll('[data-icon]')) {
     button.onclick = () => copy(icon(button.dataset.icon, true), 'SVG');
   }

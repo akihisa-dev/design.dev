@@ -1,0 +1,232 @@
+:root { --transition: 190ms; --button-radius: 24px; }
+.swatch span { display: grid; place-items: center; border-radius: 100px; }
+.swatch:hover span { transform: none; }
+.swatch:is(:hover, :focus-visible, :active) span::after {
+  content: "";
+  width: 40px;
+  height: 30px;
+  --bar: linear-gradient(currentColor, currentColor);
+  background: var(--bar) 0 50% / 4px 10px, var(--bar) 25% 50% / 4px 20px,
+    var(--bar) center / 4px 30px, var(--bar) 75% 50% / 4px 20px, var(--bar) 100% 50% / 4px 10px;
+  background-repeat: no-repeat;
+}
+.swatch:nth-last-child(-n+2) span { color: var(--snow); }
+@media (prefers-reduced-motion: no-preference) {
+  .swatch span { transition: transform 240ms cubic-bezier(.24, 1.6, .55, 1); }
+  .swatch span::after { animation: snd-pulse .9s infinite; }
+  .swatch:active span { transform: scale(.96); }
+}
+.btn, .scene-switch button, .snd-patterns button, .snd-shapes button, .rec-filters button, .component-links a {
+  transition: transform 240ms cubic-bezier(.24, 1.6, .55, 1), box-shadow var(--transition),
+    color var(--transition), background-color var(--transition);
+}
+.btn { font-weight: 600; box-shadow: 0 3px 0 #193996; }
+.btn.secondary { background: var(--snow); color: var(--accent); border-color: var(--ice); box-shadow: 0 3px 0 var(--ice); }
+.btn.danger { box-shadow: 0 3px 0 #711624; }
+.example-actions .btn { box-shadow: 0 3px 0 #03091c; }
+.btn:hover:not(:disabled), .scene-switch button:hover, .snd-patterns button:hover, .snd-shapes button:hover,
+.rec-filters button:hover, .component-links a:hover { transform: scale(1.035); }
+.btn:active:not(:disabled), .scene-switch button:active, .snd-patterns button:active, .snd-shapes button:active,
+.rec-filters button:active, .component-links a:active { transform: translateY(3px) scale(.96); box-shadow: none; }
+.btn:focus-visible, .scene-switch button:focus-visible { outline-offset: 5px; }
+.example-card, #overview .scene-switch { --focus: white; }
+.btn:disabled { box-shadow: none; opacity: .55; }
+.field { background: var(--snow); border-color: var(--iris); transition: box-shadow var(--transition); }
+.field:hover { border-color: var(--accent); }
+.field:focus { background: white; box-shadow: 0 0 0 5px var(--ice); }
+.field[aria-invalid="true"] { background: #fff3f4; border-color: var(--danger); }
+.scene-switch button::before, .scene-switch button[aria-pressed="true"]:not([data-mode="quiet"])::before {
+  width: 14px;
+  height: 18px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(currentColor,currentColor) left center / 2px 42% no-repeat,
+    linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat,
+    linear-gradient(currentColor,currentColor) right center / 2px 65% no-repeat;
+}
+.scene-switch button:not([aria-pressed="true"])::before { transform: scaleY(.45); }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-switch button[aria-pressed="true"]::before, .snd-slot.saved > .icon { animation: snd-pulse 450ms ease-out; }
+  .snd-shapes button[aria-pressed="true"] svg, .rec-name > span svg:hover { animation: snd-pulse 360ms ease-out; }
+  .copy-notice:not(:empty), #snd-dialog[open] { animation: snd-rise 260ms ease-out; }
+}
+@keyframes snd-pulse { 0%, 55% { transform: scaleY(.4); } 30%, 80% { transform: scaleY(1.14); } }
+@keyframes snd-rise { from { opacity: .2; translate: 0 12px; } }
+.copy-notice:not(:empty) { box-shadow: 0 5px 20px #315df536; }
+.symbols button {
+  position: relative;
+  background: transparent;
+  color: var(--accent);
+  border-radius: 24px;
+  gap: 18px;
+  padding-block: 14px 8px;
+}
+.symbols button::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--snow);
+  box-shadow: 0 3px 0 var(--ice);
+  transition: box-shadow var(--transition), background-color var(--transition), transform var(--transition);
+}
+.symbols button .icon { position: relative; transition: transform var(--transition); }
+.symbols button:is(:hover, :focus-visible) { color: white; }
+.symbols button:is(:hover, :focus-visible)::before { background: var(--cobalt); box-shadow: 0 0 0 5px var(--ice); }
+.symbols button:active::before, .symbols button:active .icon { transform: translateY(3px) scale(.93); }
+.symbols button:active::before { box-shadow: 0 0 0 9px var(--snow); }
+.symbols small { font-family: var(--sans); }
+.component-links { gap: 6px; }
+.component-links a { background: var(--surface); border: 1px solid var(--ice); color: var(--accent); gap: 6px; }
+.component-links .icon { transition: transform var(--transition); }
+.component-links a:hover .icon { transform: translateY(3px); }
+
+.snd-player {
+  --focus: white;
+  color: white;
+  background: linear-gradient(120deg, #122b75, #234fe1 74%, #315df5);
+  border-radius: 26px;
+  padding: clamp(20px, 3.2vw, 40px);
+}
+.snd-now, .snd-position, .snd-transport, .snd-transport label, .snd-tune, .snd-memory form > div, .snd-slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.snd-now { flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+.snd-now b { font-weight: 500; font-size: clamp(22px, 3vw, 40px); line-height: 1.1; letter-spacing: -.04em; }
+#snd-state { margin-left: auto; }
+.snd-track { position: relative; height: clamp(80px, 10vw, 120px); margin-top: 26px; }
+.snd-track svg { width: 100%; height: 100%; color: #98b6ff; }
+#snd-position { position: absolute; inset: 0; width: 100%; height: 100%; appearance: none; background: none; margin: 0; cursor: ew-resize; }
+#snd-position::-webkit-slider-thumb { appearance: none; width: 4px; height: clamp(80px, 10vw, 120px); border-radius: 4px; background: white; box-shadow: 0 0 8px #081a55; }
+#snd-position::-moz-range-thumb { width: 4px; height: 100%; border: none; background: white; }
+.snd-position { justify-content: space-between; font: 13px var(--mono); margin: 12px 0; }
+.snd-transport { display: grid; grid-template-columns: 1fr auto auto auto 1fr; }
+.snd-transport button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transition: transform var(--transition), background var(--transition);
+}
+#snd-rewind { grid-column: 2; }
+#snd-play { width: 68px; height: 68px; color: var(--accent); background: white; }
+.snd-transport button:hover:enabled { background: #ffffff26; transform: scale(1.06); }
+.snd-transport button:active:enabled { transform: scale(.94); }
+.snd-transport svg { width: 24px; height: 24px; fill: currentColor; }
+#snd-play svg { width: 31px; height: 31px; }
+#snd-play.playing path:first-child, #snd-play:not(.playing) path:last-child { display: none; }
+.snd-transport label { justify-self: end; font-size: 13px; }
+.snd-transport label input { width: clamp(80px, 9vw, 140px); accent-color: white; min-height: 32px; margin: 0; }
+.snd-transport output { font: 13px var(--mono); width: 4ch; text-align: right; }
+
+.snd-instrument, .snd-memory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(24px, 5vw, 76px); }
+.snd-shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.snd-shapes button { border-radius: 16px; padding: 16px 8px 12px; background: var(--snow); font-size: 14px; }
+.snd-shapes svg { display: block; width: 85%; height: 30px; margin: 0 auto 12px; }
+.snd-shapes button[aria-pressed="true"], .snd-patterns button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--ice);
+  box-shadow: inset 0 0 0 2px var(--cobalt);
+  font-weight: 600;
+}
+.snd-tune { margin-top: 16px; font-size: 14px; }
+.snd-tune .field { width: 110px; margin-left: auto; text-align: right; font: 16px var(--mono); }
+#snd-error:not(:empty) { color: var(--danger); font-size: 13px; margin-top: 8px; }
+.snd-keys { display: flex; position: relative; min-height: 148px; gap: 3px; }
+.snd-keys button {
+  display: grid;
+  align-items: end;
+  flex: 1;
+  height: 100%;
+  min-height: 148px;
+  padding-bottom: 12px;
+  font: 13px var(--mono);
+  color: var(--muted);
+  background: linear-gradient(white,var(--snow));
+  border: 1px solid #a1b6dc;
+  box-shadow: 0 4px 0 var(--ice);
+  border-radius: 6px 6px 12px 12px;
+  transition: transform 100ms;
+}
+.snd-keys button.snd-sharp {
+  z-index: 1;
+  position: absolute;
+  width: 8%;
+  height: 58%;
+  min-height: 0;
+  margin-left: -4%;
+  background: linear-gradient(var(--midnight),#20315d);
+  box-shadow: 0 4px 0 var(--midnight);
+  border: 0;
+}
+.snd-keys button[aria-pressed="true"] { background: var(--cobalt); color: white; transform: translateY(3px); box-shadow: 0 2px 0 var(--accent); }
+.snd-keys button:hover { border-color: var(--cobalt); transform: translateY(3px); }
+.snd-keys button:active { transform: translateY(5px); }
+.snd-keys button:focus-visible { z-index: 2; outline-color: var(--ink); }
+.snd-patterns { display: flex; gap: 4px; margin-bottom: 14px; }
+.snd-patterns button { border-radius: 24px; padding: 0 16px; min-height: 44px; background: var(--snow); font-size: 14px; }
+.snd-patterns button:hover, .snd-shapes button:hover { background: var(--ice); }
+.snd-steps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.snd-steps button { display: grid; height: 144px; padding-block: 11px; grid-template-rows: auto 1fr auto; gap: 10px; border-radius: 16px; background: var(--snow); font-size: 13px; }
+.snd-steps small { color: var(--muted); font: 12px var(--mono); }
+.snd-steps i { width: 40%; align-self: end; justify-self: center; height: calc(3px + var(--level) * 30%); border-radius: 10px; background: var(--cobalt); transition: height var(--transition); }
+.snd-steps button:hover { background: var(--ice); }
+.snd-steps button.playing { box-shadow: inset 0 0 0 2px var(--cobalt); }
+.snd-memory form > div { gap: 8px; margin-top: 6px; }
+.snd-memory label, #snd-message { font-size: 13px; color: var(--muted); }
+#snd-name { flex: 1; }
+#snd-save { min-width: 102px; padding-inline: 12px; }
+#snd-message { margin-top: 6px; }
+.snd-memory form:has([aria-invalid="true"]) #snd-message { color: var(--danger); }
+.snd-slot { border-radius: var(--radius); background: var(--snow); padding: 14px 16px; }
+.snd-slot > svg { width: 36px; height: 36px; color: var(--cobalt); }
+.snd-slot.saved { background: var(--ice); }
+.snd-slot > div { flex: 1; overflow-wrap: anywhere; }
+.snd-slot small { display: block; color: var(--muted); }
+#snd-delete { width: 44px; height: 44px; color: var(--danger); border-radius: 50%; }
+#snd-delete:enabled:hover { background: white; }
+#snd-dialog { width: min(400px, 90%); padding: 28px; }
+#snd-question { margin-bottom: 24px; overflow-wrap: anywhere; }
+.rec-table { border-spacing: 0 6px; }
+.rec-table td { background: var(--snow); border: 0; }
+.rec-table tr:has(button):hover td { background: var(--ice); }
+.rec-table td:first-child { padding-left: 16px; border-radius: 16px 0 0 16px; }
+.rec-table td:last-child { border-radius: 0 16px 16px 0; }
+.rec-name > span { width: clamp(70px, 12cqw, 140px); color: var(--accent); background: transparent; }
+.rec-name > span svg { width: 100%; height: 30px; }
+.rec-drawer > button { width: 100%; margin-top: 28px; }
+@container records (width < 640px) {
+  .rec-table td:first-child { padding-left: 8px; }
+  .rec-name { gap: 6px; }
+  .rec-name > span { width: 54px; }
+}
+@media (max-width: 850px) {
+  .snd-instrument, .snd-memory { grid-template-columns: minmax(0, 1fr); }
+  .snd-shapes svg { max-width: 114px; }
+  .snd-transport { grid-template-columns: auto auto auto 1fr; gap: 6px; }
+  #snd-rewind { grid-column: 1; }
+}
+@media (max-width: 520px) {
+  .snd-player { padding: 18px; border-radius: 20px; }
+  .snd-now { gap: 8px; font-size: 12px; }
+  .snd-now b { font-size: 19px; }
+  .snd-transport { grid-template-columns: repeat(3, auto); justify-content: center; }
+  .snd-transport label { grid-column: 1/-1; justify-self: center; }
+  .snd-transport label input { width: 126px; }
+  #snd-play { width: 56px; height: 56px; }
+  .snd-steps { gap: 4px; }
+  .snd-steps button { border-radius: 10px; font-size: 12px; }
+  .snd-steps i { width: 55%; }
+  .snd-patterns button { font-size: 13px; padding-inline: 10px; }
+  .snd-slot { display: grid; grid-template-columns: 40px 1fr 44px; gap: 8px; }
+  #snd-restore { grid-row: 2; grid-column: 1/3; }
+  #snd-delete { grid-row: 2; grid-column: 3; }
+  .snd-slot > div { grid-column: 2/4; }
+}

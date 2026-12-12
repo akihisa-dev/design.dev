@@ -42,8 +42,15 @@
     shield: 'm12 2 8 3v6q0 6-8 11-8-5-8-11V5ZM8 11l3 3 5-5',
     wave: 'M2 11v2m4-6v10m4-14v18m4-15v12m4-9v6m4-4v2',
   };
+  // Use the same stroke treatment in the controls and the copied SVG.
+  const [weight, cap, join] = {
+    axis: [1.6, 'square', 'miter'],
+    umbra: [1.5, 'round', 'round'],
+    chroma: [2, 'round', 'round'],
+    sound: [2.25, 'round', 'round'],
+  }[document.body.dataset.theme] ?? [1.75, 'round', 'round'];
   window.boardIcons = Object.keys(paths);
   window.boardIcon = (name, standalone = false) =>
     '<svg ' + (standalone ? 'xmlns="http://www.w3.org/2000/svg" width="24" height="24"' : 'class="icon" aria-hidden="true"') +
-    ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[name] + '"/></svg>';
+    ` viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${weight}" stroke-linecap="${cap}" stroke-linejoin="${join}"><path d="${paths[name]}"/></svg>`;
 })();

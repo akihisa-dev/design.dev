@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja" data-scheme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chroma — UIの配色とコントラスト | design.dev</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="checker.css">
+  <script src="../../board/icons.js" defer></script>
+  <script src="board.js" defer></script>
+  <script src="../../board/board.js" defer></script>
+  <script src="components.js" defer></script>
+  <script src="checker.js" defer></script>
+</head>
+<body data-theme="chroma" data-scene="dark">
+  <main>
+    <header id="overview">
+      <div class="wrap hero">
+        <div class="signature" lang="en">
+          <img src="mark.svg" width="36" height="36" alt="">Color System
+        </div>
+        <div class="intro">
+          <h1 lang="en">Chroma</h1>
+          <p>UIの配色とコントラスト</p>
+          <a href="#example">配色を試す<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 3 14 14M4 17h13V4"/></svg></a>
+        </div>
+        <div class="scene" role="img"></div>
+        <div id="modes"></div>
+      </div>
+    </header>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
+  </main>
+  <template id="mode-toggle">
+    <button type="button" class="switch-scheme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z"/></svg>
+    </button>
+  </template>
+</body>
+</html>

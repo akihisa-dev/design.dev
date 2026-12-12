@@ -152,23 +152,35 @@
     }
   }
 
-  function paint(target, key, lines, showGrid, logo) {
+  const layouts = {
+    orbit:    [1040, .615, 1810, 1540],
+    layers:   [790,  .552, 1310, 1000],
+    contour:  [804,  .595, 1560, 1180],
+    wave:     [720,  .555, 1520, 1190],
+    symmetry: [720,  .555, 1290, 1010],
+    network:  [720,  .38,  1320, 1000],
+  };
+  function initial(key) {
+    const [x, y] = layouts[key];
+    return { x: x / 1440, y, angle: 0, zoom: 100, flip: false };
+  }
+  const placements = new Map();
+  const placement = () => placements.get(current) ?? initial(current);
+
+  function paint(target, key, lines, showGrid, logo, pose = initial(key)) {
     const c = target.getContext('2d');
     const w = 1440, h = w * target.height / target.width;
     const square = h === w;
     c.save();
     c.scale(target.width / w, target.width / w);
     background(c, w, h, key, showGrid, 11, key === 'network');
-    const layouts = {
-      orbit:    [1040, .615, 1810, 1540],
-      layers:   [790,  .552, 1310, 1000],
-      contour:  [804,  .595, 1560, 1180],
-      wave:     [720,  .555, 1520, 1190],
-      symmetry: [720,  .555, 1290, 1010],
-      network:  [720,  .38,  1320, 1000],
-    };
-    const [x, y, portraitSize, squareSize] = layouts[key];
-    draw(c, key, x, y * h, square ? squareSize : portraitSize);
+    const size = layouts[key][square ? 3 : 2] * pose.zoom / 100;
+    c.save();
+    c.translate(pose.x * w, pose.y * h);
+    c.scale(pose.flip ? -1 : 1, 1);
+    c.rotate(pose.angle * Math.PI / 180);
+    draw(c, key, 0, 0, size);
+    c.restore();
     lettering(c, key, lines, h, logo);
     c.restore();
   }
@@ -177,9 +189,10 @@
   function refresh() {
     const lines = fields.map(field => field.value);
     drafts.set(current, lines);
-    paint(poster, current, lines, grid.checked, signature.checked);
+    paint(poster, current, lines, grid.checked, signature.checked, placement());
     poster.setAttribute('aria-label', [imageLabel[current], ...lines, '1440 × ' + poster.height + ' px'].join(' '));
     message.textContent = '';
+    poster.dispatchEvent(new Event('posterchange'));
   }
   function selectScene() {
     current = document.body.dataset.scene;
@@ -203,15 +216,16 @@
   }
   find('#reset').onclick = () => {
     drafts.delete(current);
+    placements.delete(current);
     setSize(2000);
     grid.checked = signature.checked = true;
     selectScene();
   };
-  find('#download').onclick = () => {
+  function download(status) {
     const filename = 'axis-0' + (names.indexOf(current) + 1) + '-' + current + '-1440x' + poster.height + '.png';
     poster.toBlob(blob => {
       if (!blob) {
-        message.textContent = 'PNGを作成できませんでした。もう一度お試しください。';
+        status.textContent = 'PNGを作成できませんでした。もう一度お試しください。';
         return;
       }
       const link = document.createElement('a');
@@ -219,8 +233,19 @@
       link.href = URL.createObjectURL(blob);
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-      message.textContent = filename + ' を書き出しました。';
+      status.textContent = filename + ' を書き出しました。';
     }, 'image/png');
+  }
+  find('#download').onclick = () => download(message);
+  window.axisPoster = {
+    placement, download,
+    move(pose) {
+      placements.set(current, pose);
+      refresh();
+    },
+    sample(target, key) {
+      paint(target, key, titles[key], true, true);
+    },
   };
   document.addEventListener('scenechange', selectScene);
   new ResizeObserver(drawHero).observe(hero);

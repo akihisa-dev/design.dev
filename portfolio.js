@@ -90,7 +90,11 @@ function showProject(index) {
     const sections = [...doc.querySelectorAll('#overview, .spec, .group')];
     function updateNext() {
       const atEnd = doc.documentElement.scrollHeight - doc.documentElement.scrollTop <= frame.clientHeight + 2;
-      const current = atEnd ? sections.at(-1) : sections.findLast(node => node.getBoundingClientRect().top <= 100);
+      const current = atEnd ? sections.at(-1) : sections.findLast(node => {
+        const top = node.getBoundingClientRect().top;
+        // A sticky preview can occupy additional space above the section.
+        return top <= 100 || top <= parseFloat(frame.contentWindow.getComputedStyle(node).scrollMarginTop) + 2;
+      });
       const hash = current && current.id !== 'overview' ? '#' + current.id : '';
       next.hash = hash;
       if (location.protocol !== 'file:' && hash !== location.hash) {
