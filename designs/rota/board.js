@@ -23,7 +23,7 @@
     name: 'Rota–16', display: 'Helvetica Neue', sample: 'リズムを編集', example: 'テンポ',
     scenes: { silver: 'Silver', black: 'Black' }, sceneLabel: '本体の仕上げ',
     imageLabel: { silver: 'シルバーのリズムマシン', black: 'ブラックのリズムマシン' },
-    colors: [['Paper','背景'],['Alloy','本体'],['Ivory','キー'],['Ink','文字・表示窓'],['Cobalt','円盤・選択'],['Signal','再生キー']],
+    colors: [['Paper','背景'],['Alloy','本体・円盤'],['Ivory','キー'],['Ink','文字・表示窓'],['Graphite','選択・メーター'],['Signal','再生キー']],
     groupLabels: ['打ち込み','ミキサー','パターン','書き出し','演奏データ'],
     exampleMarkup: '<div id="studio"></div>',
     rules: [

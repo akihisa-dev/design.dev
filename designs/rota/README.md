@@ -21,10 +21,10 @@
 | 色 | コード | 用途 |
 |---|---|---|
 | Paper | #FAFAF9 | 背景 |
-| Alloy | #CBCBCB | 本体 |
+| Alloy | #CBCBCB | 本体・円盤 |
 | Ivory | #F1EFE6 | キー |
 | Ink | #191A1E | 文字・表示窓 |
-| Cobalt | #173EE4 | 円盤・選択 |
+| Graphite | #454545 | 選択・メーター |
 | Signal | #FF5A16 | 再生キー |
 
 コードと素材には[MITライセンス](../../LICENSE)を適用します。

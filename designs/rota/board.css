@@ -1,9 +1,9 @@
 :root {
   --paper:#FAFAF9; --alloy:#CBCBCB; --ivory:#F1EFE6;
-  --ink:#191A1E; --cobalt:#173EE4; --signal:#FF5A16;
-  --surface:var(--paper); --primary:var(--cobalt); --on-primary:#FFFFFF;
+  --ink:#191A1E; --graphite:#454545; --signal:#FF5A16;
+  --surface:var(--paper); --primary:var(--graphite); --on-primary:#FFFFFF;
   --soft:#E8E9EC; --line:#CDCED0; --muted:#56595F;
-  --accent:var(--cobalt); --focus:var(--cobalt); --light:var(--signal);
+  --accent:var(--graphite); --focus:var(--graphite); --light:var(--signal);
   --sans:"Helvetica Neue",Arial,"Hiragino Sans",sans-serif;
   --display:var(--sans); --radius:12px; --field-radius:4px; --button-radius:5px; --transition:90ms;
 }

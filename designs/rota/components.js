@@ -21,7 +21,7 @@
   $('.scene').innerHTML = `<div class="unit">
     <div class="plate"><span>Rota–16</span><em>リズム</em><i></i></div>
     <div class="wheel" role="slider" tabindex="0" aria-label="再生位置" aria-valuemin="1" aria-valuemax="16">
-      <div class="record"><strong>R</strong><small>16 STEP<br>MONO</small><i></i></div>
+      <div class="record"><small>16 / 4</small><small>MONO</small></div>
       <div class="hub"></div>
     </div>
     <div class="panel">${screen}<div class="rack">${tracks}${transport}</div></div>
