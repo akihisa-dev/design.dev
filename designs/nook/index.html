@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook — 読書灯の調光と消灯タイマー | design.dev</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="image" href="lit.png">
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="memory.css">
+  <script defer src="icons.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="../../board/board.js"></script>
+  <script defer src="components.js"></script>
+  <script defer src="memory.js"></script>
+</head>
+<body data-theme="nook" data-scene="read">
+  <main>
+    <header id="overview">
+      <div class="scene room" role="img">
+        <img src="unlit.png" alt="" width="1774" height="887">
+        <img class="beam" src="lit.png" alt="" width="1774" height="887" fetchpriority="high">
+      </div>
+      <div class="wrap hero">
+        <div class="signature" lang="en"><img src="mark.svg" width="38" height="38" alt="">Home lighting</div>
+        <div class="intro">
+          <h1 lang="en">Nook</h1>
+          <p>読書灯の調光と<wbr>消灯タイマー</p>
+          <a href="#example">照明を操作する <span data-glyph="arrow-down"></span></a>
+        </div>
+        <div class="hero-controls">
+          <button class="power" aria-label="読書灯の電源" data-glyph="power"></button>
+          <div id="modes"></div>
+        </div>
+      </div>
+    </header>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
+  </main>
+
+  <template id="controls-template">
+    <div id="actions" class="group">
+      <h3>電源と明るさ</h3>
+      <div class="console">
+        <div class="lamp-view">
+          <div class="room" aria-hidden="true"></div>
+          <div class="lamp-caption">
+            <div><span data-light-label></span><h4>読書灯</h4></div>
+            <button class="power" aria-label="読書灯の電源" data-glyph="power"></button>
+          </div>
+        </div>
+        <div class="dimmer">
+          <div class="rotary">
+            <svg viewBox="0 0 280 280" aria-hidden="true">
+              <g id="ticks"></g>
+              <path class="groove" pathLength="100" d="M57.27 222.73A117 117 0 1 1 222.73 222.73"/>
+              <path id="scale" pathLength="100" d="M57.27 222.73A117 117 0 1 1 222.73 222.73"/>
+            </svg>
+            <div id="dial" role="slider" tabindex="0" aria-label="明るさ" aria-valuemin="1" aria-valuemax="100" aria-describedby="dial-help">
+              <i></i><span data-glyph="bright"></span>
+              <div class="dial-value"><b data-brightness></b><span>%</span></div>
+              <span>明るさ</span>
+            </div>
+            <div class="stepper">
+              <button data-step="-1" aria-label="明るさを1%下げる" data-glyph="minus"></button>
+              <button data-step="1" aria-label="明るさを1%上げる" data-glyph="plus"></button>
+            </div>
+          </div>
+          <p id="dial-help">ドラッグまたは矢印キーで調整</p>
+        </div>
+      </div>
+    </div>
+    <div id="inputs" class="group">
+      <h3>光の色</h3>
+      <div class="temperature">
+        <div class="reading">
+          <div class="sample-label">色温度</div>
+          <div><b data-kelvin></b> K</div>
+        </div>
+        <div class="thermo">
+          <input type="range" aria-label="色温度" min="1800" max="5000" step="100" data-temp>
+          <div class="stops" aria-label="色温度の目安" role="group">
+            <button data-k="1800">ろうそく</button>
+            <button data-k="2700">電球色</button>
+            <button data-k="3500">温白色</button>
+            <button data-k="5000">昼白色</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="group" id="navigation">
+      <h3>シーン切り替え</h3>
+      <div class="presets" role="group" aria-label="照明のシーン"></div>
+    </div>
+  </template>
+
+  <template id="example-template">
+    <div class="example-unit">
+      <div class="example-view">
+        <div class="room" aria-hidden="true"></div>
+        <span data-countdown hidden></span>
+      </div>
+      <div class="remote">
+        <div class="lamp-caption">
+          <div><span data-light-label></span><h3>読書灯</h3></div>
+          <button class="power" aria-label="読書灯の電源" data-glyph="power"></button>
+        </div>
+        <div class="scene-switch" role="group" aria-label="照明のシーン"></div>
+        <label><span><span data-glyph="bright"></span>明るさ</span>
+          <span><b data-brightness></b> %</span>
+          <input type="range" min="1" max="100" data-level aria-label="明るさ">
+        </label>
+        <label><span><span data-glyph="warmth"></span>色温度</span>
+          <span><b data-kelvin></b> K</span>
+          <input type="range" min="1800" max="5000" step="100" data-temp aria-label="色温度">
+        </label>
+        <div class="remote-links">
+          <a href="#feedback"><span data-glyph="timer"></span>消灯タイマー</a>
+          <a href="#data"><span data-glyph="save"></span>マイシーン</a>
+        </div>
+      </div>
+    </div>
+    <p class="example-note">設定はこのページ内でのみ有効です。実際の照明には接続しません。</p>
+  </template>
+
+  <svg class="light-filter" width="0" height="0" aria-hidden="true">
+    <filter id="tint" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix id="tone" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    </filter>
+  </svg>
+</body>
+</html>

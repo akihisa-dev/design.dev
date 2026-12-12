@@ -89,6 +89,11 @@ sup {
 .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 54px clamp(22px, 2.2vw, 36px); }
 @media (min-width: 1060px) {
   .works:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .works[data-layout="grid"]:has(> li:nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .works:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  .works:has(> li:nth-child(5):last-child) > li:nth-child(-n+2) { grid-column: span 3; }
 }
 .project {
   display: grid;
@@ -116,6 +121,14 @@ sup {
 }
 .cover span { display: flex; gap: .2em; align-items: center; }
 .cover span img { width: .8em; height: .8em; }
+.cover .nook {
+  left: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #FFF5E5;
+  font: 600 10cqw/1 "Avenir Next", Avenir, sans-serif;
+  letter-spacing: -.075em;
+}
 .cover .axis { font-size: 8cqw; line-height: 1; letter-spacing: -.06em; font-weight: 500; color: #F4F5F9; }
 .cover .chroma { font-size: 8cqw; line-height: 1; letter-spacing: -.065em; font-weight: 700; color: #F6F7F9; }
 .cover :is(.axis, .chroma) img { filter: invert(1); }
@@ -232,6 +245,7 @@ iframe { width: 100%; height: 100%; border: none; color-scheme: light; }
 }
 @media (max-width: 365px) {
   :root { --inset: 16px; }
+  #theme:focus-visible { outline-offset: 1px; }
   .masthead nav { gap: 13px; font-size: 13px; }
   .brand { font-size: 20px; }
   .works[data-layout="grid"] h2 { font-size: 20px; }
