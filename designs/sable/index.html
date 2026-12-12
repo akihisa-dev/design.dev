@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sable — 野生動物の写真選びと階調補正 | design.dev</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="image" href="lion.png">
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="components.css">
+  <script defer src="icons.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="../../board/board.js"></script>
+  <script defer src="components.js"></script>
+</head>
+<body data-theme="sable" data-scene="lion">
+  <main>
+    <header id="overview">
+      <div class="scene" role="img">
+        <img width="1774" height="887" src="lion.png" alt="" fetchpriority="high">
+        <img width="1774" height="887" src="elephant.png" alt="">
+        <img width="1774" height="887" src="zebra.png" alt="">
+      </div>
+      <div class="wrap hero">
+        <div class="mast">
+          <div class="signature" lang="en"><img width="36" height="36" src="mark.svg" alt="">Wildlife Photography</div>
+          <h1 lang="en">Sable</h1>
+          <p>野生動物の写真選びと階調補正</p>
+        </div>
+        <div class="film-bar">
+          <a href="#actions">写真を選ぶ <span data-glyph="arrow-down"></span></a>
+          <div id="modes"></div>
+        </div>
+      </div>
+    </header>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
+  </main>
+
+  <template id="darkroom">
+    <div class="bench">
+      <div class="group" id="actions">
+        <h3>写真の確認</h3>
+        <div class="viewer">
+          <div class="glass" data-tool="lens">
+            <img class="original" width="1774" height="887" alt="">
+            <img class="adjusted" width="1774" height="887" alt="">
+            <button class="lens" aria-describedby="tool-help"><img alt=""></button>
+            <div class="curtain"><span data-glyph="split"></span></div>
+            <input class="divider" type="range" aria-label="補正前と補正後の境界" min="5" max="95" value="50">
+            <div class="badges" aria-hidden="true"><span>補正前</span><span>補正後</span></div>
+          </div>
+          <div class="toolbar">
+            <div role="group" aria-label="写真の見方">
+              <button data-tool="full"><span data-glyph="frame"></span>全体</button>
+              <button data-tool="lens"><span data-glyph="search"></span>ルーペ</button>
+              <button data-tool="compare"><span data-glyph="split"></span>前後比較</button>
+            </div>
+            <div class="zoom">
+              <button data-step="-1" aria-label="倍率を下げる" data-glyph="minus"></button>
+              <output id="power"></output>
+              <button data-step="1" aria-label="倍率を上げる" data-glyph="plus"></button>
+            </div>
+          </div>
+          <p id="tool-help"></p>
+        </div>
+      </div>
+      <div class="group" id="inputs">
+        <h3>階調と評価</h3>
+        <div class="frame-no"><span></span><b></b></div>
+        <label class="tone">
+          <span data-glyph="exposure"></span>明るさ<output aria-hidden="true"></output>
+          <input type="range" min="-40" max="40" value="0" id="brightness">
+        </label>
+        <label class="tone">
+          <span data-glyph="contrast"></span>コントラスト<output aria-hidden="true"></output>
+          <input type="range" min="-40" max="40" value="0" id="contrast">
+        </label>
+        <button id="reset-tone"><span data-glyph="reset"></span>補正をリセット</button>
+        <div class="rating">
+          <span id="score"></span>
+          <div role="group" aria-label="星の数で評価"></div>
+          <button id="unrate" aria-label="評価を取り消す" title="評価を取り消す" data-glyph="close"></button>
+        </div>
+        <button id="flag"></button>
+      </div>
+    </div>
+    <div class="group" id="navigation">
+      <h3>フィルムストリップ</h3>
+      <div class="strip" role="group" aria-label="確認する写真"></div>
+    </div>
+    <div class="group" id="feedback">
+      <h3>一覧画像の書き出し</h3>
+      <div class="export-row">
+        <div><b data-count></b><p>選んだ写真を補正後の状態で1枚のPNGにまとめます。</p></div>
+        <button class="btn" id="export" aria-haspopup="dialog"><span data-glyph="download"></span>書き出す</button>
+      </div>
+      <p role="status" id="result"></p>
+      <dialog id="sheet-dialog" aria-labelledby="sheet-title">
+        <form novalidate>
+          <h4 id="sheet-title">一覧画像の書き出し</h4>
+          <div class="proofs"></div>
+          <label for="filename">ファイル名</label>
+          <div class="filename"><input class="field" id="filename" autocomplete="off" value="Sable" aria-describedby="file-error" required><span>.png</span></div>
+          <p id="file-error" role="alert"></p>
+          <div class="dialog-buttons">
+            <button type="button" class="btn secondary">キャンセル</button>
+            <button type="submit" class="btn">PNGを保存</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </template>
+  <template id="shortlist">
+    <div class="group" id="data">
+      <h3>選んだ写真</h3>
+      <div id="prints"></div>
+      <p class="sample-label">補正、評価、選択は再読み込みで初期状態に戻ります。</p>
+    </div>
+  </template>
+  <template id="exhibition">
+    <div class="folio">
+      <div class="folio-top">
+        <strong lang="en"><img src="mark.svg" alt="" width="26" height="26">Sable</strong>
+        <div class="paging">
+          <button data-turn="-1" data-glyph="arrow-left" aria-label="前の写真"></button>
+          <span></span>
+          <button data-turn="1" data-glyph="arrow-right" aria-label="次の写真"></button>
+        </div>
+      </div>
+      <figure>
+        <img width="1774" height="887" alt="">
+        <figcaption aria-live="polite"><i lang="la"></i><span></span></figcaption>
+      </figure>
+      <p hidden>写真を選ぶと、ここで写真集を確認できます。</p>
+      <a href="#navigation">写真を選び直す <span data-glyph="arrow-up"></span></a>
+    </div>
+  </template>
+</body>
+</html>

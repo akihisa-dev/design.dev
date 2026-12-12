@@ -1,0 +1,171 @@
+:root {
+  --paper: #F8F8F6;
+  --silver: #D0D0CE;
+  --stone: #777773;
+  --graphite: #292928;
+  --ink: #151514;
+  --red: #B5291C;
+  --primary: var(--ink);
+  --surface: var(--paper);
+  --soft: #E8E8E5;
+  --line: #C4C4C1;
+  --muted: #595957;
+  --border: var(--stone);
+  --on-primary: var(--paper);
+  --focus: var(--red);
+  --accent: var(--red);
+  --danger: #AA2018;
+  --success: #285647;
+  --warning: #804813;
+  --sans: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
+  --display: Didot, "Bodoni MT", "Times New Roman", serif;
+  --radius: 0px;
+  --field-radius: 0px;
+  --button-radius: 0px;
+  --transition: 150ms;
+}
+#overview { overflow: hidden; background: var(--silver); }
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+[data-scene=lion] .scene img:nth-child(1),
+[data-scene=elephant] .scene img:nth-child(2),
+[data-scene=zebra] .scene img:nth-child(3) {
+  opacity: 1;
+  animation: expose .5s both;
+}
+@keyframes expose { from { filter: brightness(1.35) contrast(.7); } }
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #080807c7, #07070766 10%, transparent 21%);
+}
+.hero {
+  padding-block: clamp(34px, 4.2vw, 85px) clamp(12px, 1.4vw, 28px);
+  height: max(440px, 49vw);
+  width: 88%;
+  max-width: none;
+}
+.signature { gap: 12px; font-size: clamp(10px, .93vw, 18px); letter-spacing: .18em; font-weight: 600; }
+.signature img { width: clamp(28px, 2.7vw, 52px); height: auto; }
+.hero h1 { margin: .13em 0 .08em -.045em; font-size: max(112px, 13vw); letter-spacing: -.092em; line-height: .93; }
+.hero p { font-size: max(15px, 1.32vw); font-weight: 500; letter-spacing: .072em; }
+.film-bar {
+  --focus: white;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-top: 1px solid #ffffff85;
+  justify-content: space-between;
+  color: white;
+}
+.film-bar a { display: flex; align-items: center; gap: 18px; min-height: 48px; font-size: 15px; text-decoration: none; }
+.film-bar a .icon { transition: transform .2s; }
+.film-bar a:hover .icon { transform: translateY(4px); }
+#overview .scene-switch {
+  padding: 0;
+  gap: clamp(24px, 3.1vw, 80px);
+  background: transparent;
+  border-radius: 0;
+  border: 0;
+  counter-reset: slide;
+}
+#overview .scene-switch button {
+  color: #fff;
+  position: relative;
+  background: transparent;
+  padding: 0;
+  height: clamp(50px, 4.9vw, 84px);
+  font-size: max(14px, 1.02vw);
+  counter-increment: slide;
+  opacity: .8;
+}
+#overview .scene-switch button::before {
+  content: "0" counter(slide);
+  font: 12px var(--mono);
+  border: none;
+  background: transparent;
+  width: auto;
+  height: auto;
+  box-shadow: none;
+}
+#overview .scene-switch button::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 100%;
+  height: 3px;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .22s;
+}
+#overview .scene-switch button[aria-pressed=true], #overview .scene-switch button:hover { opacity: 1; background: transparent; color: white; }
+#overview .scene-switch button:is(:hover,[aria-pressed=true])::after { transform: scaleX(1); }
+.index-bar { border-color: var(--ink); }
+.index-nav a { color: var(--ink); }
+.index-nav [aria-current]:not(:first-child)::after { height: 4px; }
+.section-title h2 { font-size: clamp(38px,4.2vw,66px); letter-spacing: -.07em; }
+.section-title h2 span { color: var(--ink); margin-top: .8em; }
+.spec + .spec { border-top-color: var(--ink); }
+.swatches { column-gap: 0; }
+.swatch span { height: clamp(88px,10vw,156px); }
+.swatch b { font-size: 18px; letter-spacing: -.025em; }
+.swatch:is(:hover,:focus-visible) span { transform: scaleY(1.08); transform-origin: bottom; }
+.swatch:focus-visible { position: relative; z-index: 1; }
+.pair span { border-radius: 0; font-family: var(--display); }
+@media (max-width: 600px) {
+  .swatch b { font-size: 16px; }
+  .swatch small { font-size: 11px; }
+}
+.ruler i { background: var(--ink); }
+.symbols button:hover { background: var(--ink); color: white; }
+.symbols button:hover small { color: inherit; }
+.symbols button:active { background: var(--red); }
+.component-links { gap: 1px; }
+.component-links a { border-radius: 0; background: var(--soft); border-bottom: 1px solid var(--border); }
+.component-links a:focus-visible { position: relative; z-index: 1; }
+.component-links a:hover { background: var(--ink); color: var(--paper); }
+.copy-notice:not(:empty) { border-radius: 0; }
+.group > h3 { font-size: 18px; letter-spacing: .025em; }
+.btn:active:not(:disabled) { transform: none; }
+.btn:not(.secondary):enabled:hover { background: var(--red); }
+.btn.secondary:is(:hover,:active) { background: var(--ink); color: var(--paper); }
+dialog::backdrop { background: #111b; }
+@media (max-width: 880px) {
+  .scene img { object-position: 65% center; }
+  .hero h1 { font-size: clamp(94px,13.2vw,115px); }
+  .hero p { font-size: 14px; }
+}
+@media (max-width: 680px) {
+  #overview { background: linear-gradient(#d2d1d0 65%, #151514 90%); }
+  [data-scene=elephant] #overview { background: linear-gradient(#c1c1c1 65%, #151514 90%); }
+  .hero { height: clamp(442px, 116vw, 545px); padding-block: 24px 12px; justify-content: flex-start; }
+  .hero h1 { font-size: clamp(82px, 18vw, 100px); }
+  .hero p { font-size: 13px; letter-spacing: .04em; }
+  .scene img {
+    top: auto;
+    bottom: 30px;
+    height: min(76vw, 64%);
+    object-position: 78% center;
+    mask-image: linear-gradient(transparent, black 23%, black 87%, transparent);
+  }
+  .scene img:nth-child(3) { object-position: 86% center; }
+  .scene::after { background: linear-gradient(to top, #080807d9, transparent 19%); }
+  .film-bar { display: contents; }
+  .film-bar a { color: var(--ink); font-size: 13px; gap: 10px; margin-top: 6px; border-bottom: 1px solid; min-height: 44px; }
+  .film-bar .icon { width: 16px; }
+  #modes { width: 100%; margin-top: auto; }
+  #overview .scene-switch { display: flex; justify-content: space-between; gap: 0; border-top: 1px solid #ffffff80; }
+  #overview .scene-switch button { height: 44px; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 370px) {
+  #overview .scene-switch button { font-size: 12px; gap: 4px; }
+  #overview .scene-switch button::before { font-size: 10px; }
+}
