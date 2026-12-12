@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="design.dev は、配色や書体、動きと操作を試せるデザイン研究のポートフォリオです。">
+  <title>Design Archive — design.dev</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+  <div class="portfolio">
+    <header class="masthead">
+      <a class="brand" href="./index.html" aria-label="design.dev トップ">
+        <img src="mark.svg" alt="" width="36" height="36">design.dev
+      </a>
+      <nav aria-label="メイン">
+        <a href="#works" aria-current="page" lang="en">Works</a>
+        <button type="button" id="about-button" aria-haspopup="dialog" lang="en" hidden>About</button>
+        <button type="button" id="theme" aria-label="ダークモード" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4a9 9 0 1 0 10.7 10.7Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="works">
+      <div class="heading">
+        <h1 lang="en">Design Archive<sup></sup></h1>
+        <div class="views" role="group" aria-label="作品の表示形式" hidden>
+          <button type="button" data-layout="grid" aria-pressed="true" aria-label="Grid グリッド表示">
+            <svg viewBox="0 0 20 20" fill="currentColor" stroke="none" aria-hidden="true">
+              <rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1"/>
+              <rect x="2" y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/>
+            </svg>Grid
+          </button>
+          <button type="button" data-layout="list" aria-pressed="false" aria-label="List リスト表示">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16"/></svg>List
+          </button>
+        </div>
+      </div>
+
+      <ul class="works" data-layout="grid">
+        <li>
+          <a class="project" href="designs/umbra/index.html">
+            <div class="cover" aria-hidden="true">
+              <img src="designs/umbra/cover.jpg" alt="" width="1440" height="960">
+              <span class="umbra"><img src="designs/umbra/mark.svg" alt="">Umbra</span>
+            </div>
+            <div class="caption">
+              <h2 lang="en">Umbra<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></h2>
+              <p><span>赤い光で異変を知らせる</span><span>セキュリティUI</span></p>
+            </div>
+            <span class="palette" aria-label="6色のパレット" role="img">
+              <i style="--color:#F0F7FD"></i><i style="--color:#D3E0ED"></i><i style="--color:#55738D"></i>
+              <i style="--color:#0F2532"></i><i style="--color:#010910"></i><i style="--color:#F72D32"></i>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="designs/openai-sound-study/index.html">
+            <div class="cover" aria-hidden="true">
+              <img src="designs/openai-sound-study/cover.png" alt="" width="1440" height="960">
+              <span class="sound" lang="en">Can you draw sound?</span>
+            </div>
+            <div class="caption">
+              <h2 lang="en">A question in sound<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></h2>
+              <p><span>音の高さを青い波で描く、</span><span>ChatGPTのデザイン研究</span></p>
+            </div>
+            <span class="palette" aria-label="4色のパレット" role="img">
+              <i style="--color:#F5F5F3"></i><i style="--color:#FFFFFF"></i><i style="--color:#111111"></i><i style="--color:#4D80B1"></i>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <small>© 2026 design.dev</small>
+      <a href="#top" lang="en">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </div>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog">
+      <button aria-label="閉じる" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </form>
+    <h2 id="about-title" class="brand"><img src="mark.svg" alt="" width="36" height="36">design.dev</h2>
+    <p>色や形、動きで何を伝えられるか。小さな操作から画面全体まで、実際に触って試せるデザインを集めています。</p>
+    <p>ドームの光が変わる瞬間や、音の高さとともに変わる線の間隔を、作品の中で見比べられます。</p>
+    <small>掲載作品は独自のデザイン研究です。企業やサービスの公式制作物ではありません。</small>
+  </dialog>
+
+  <div class="viewer" hidden>
+    <nav aria-label="作品の移動">
+      <a id="back" href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>作品一覧</a>
+      <h1 lang="en"></h1>
+      <a id="next">次の作品<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </div>
+</body>
+</html>

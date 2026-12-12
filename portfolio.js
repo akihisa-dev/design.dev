@@ -1,0 +1,93 @@
+const gallery = document.querySelector('.works');
+const theme = document.querySelector('#theme');
+const layouts = document.querySelectorAll('.views button');
+const params = new URLSearchParams(location.search);
+
+// The static links work on their own and are the only allowed preview sources.
+const projects = Array.from(gallery.querySelectorAll('.project'), link => ({
+  link,
+  source: link.href,
+  id: link.getAttribute('href').split('/')[1],
+  name: link.querySelector('h2').textContent,
+}));
+
+function pageFor(project) {
+  const url = new URL('./index.html', location.href);
+  if (project) url.searchParams.set('work', project.id);
+  if (gallery.dataset.layout === 'list') url.searchParams.set('view', 'list');
+  if (document.documentElement.classList.contains('dark')) url.searchParams.set('theme', 'dark');
+  return url.href;
+}
+
+function setPreferences(layout, dark) {
+  gallery.dataset.layout = layout;
+  document.documentElement.classList.toggle('dark', dark);
+  theme.setAttribute('aria-pressed', dark);
+  for (const button of layouts) {
+    button.setAttribute('aria-pressed', button.dataset.layout === layout);
+  }
+  for (const project of projects) {
+    project.link.href = pageFor(project);
+  }
+}
+
+function changeView(layout, dark) {
+  setPreferences(layout, dark);
+  // File URLs can restrict query changes. Keep the choice on the history entry too.
+  const url = new URL(location.href);
+  if (url.protocol !== 'file:') url.search = new URL(pageFor()).search;
+  history.replaceState({ layout, dark }, '', url);
+}
+
+function showGallery() {
+  document.querySelector('.heading sup').textContent = '(' + String(projects.length).padStart(2, '0') + ')';
+  document.querySelector('.views').hidden = false;
+  theme.hidden = false;
+  for (const button of layouts) {
+    button.addEventListener('click', () => {
+      changeView(button.dataset.layout, document.documentElement.classList.contains('dark'));
+    });
+  }
+  theme.addEventListener('click', () => {
+    changeView(gallery.dataset.layout, !document.documentElement.classList.contains('dark'));
+  });
+
+  const about = document.querySelector('#about');
+  const open = document.querySelector('#about-button');
+  open.hidden = false;
+  open.addEventListener('click', () => about.showModal());
+  about.addEventListener('click', event => {
+    if (event.target !== about) return;
+    const rect = about.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) about.close();
+  });
+}
+
+function showProject(index) {
+  const project = projects[index];
+  const viewer = document.querySelector('.viewer');
+  document.querySelector('.portfolio').hidden = true;
+  viewer.hidden = false;
+  document.title = project.name + ' — design.dev';
+  viewer.querySelector('h1').textContent = project.name;
+  document.querySelector('#back').href = pageFor();
+  const next = document.querySelector('#next');
+  const following = projects[(index + 1) % projects.length];
+  next.hidden = projects.length < 2;
+  next.href = pageFor(following);
+  next.setAttribute('aria-label', '次の作品 ' + following.name);
+
+  const frame = document.createElement('iframe');
+  frame.title = project.name;
+  frame.src = project.source;
+  viewer.append(frame);
+}
+
+setPreferences(
+  history.state?.layout ?? (params.get('view') === 'list' ? 'list' : 'grid'),
+  history.state?.dark ?? (params.get('theme') === 'dark'),
+);
+const selected = projects.findIndex(project => project.id === params.get('work'));
+if (selected < 0) showGallery();
+else showProject(selected);

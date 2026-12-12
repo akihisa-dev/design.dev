@@ -4,10 +4,16 @@
 
 ## デザインを見る
 
-テーマは `designs/<theme-id>/` にまとまります。各テーマの `README.md` から素材を開けます。操作できるプレビューがある場合は、同じ `README.md` に起動手順を記します。
+[ポートフォリオ](index.html) をブラウザーで開きます。インストールやビルドは不要です。Grid では表紙を、List では作品名と配色を見比べられます。作品を開くと、上部の「次の作品」で別の作品へ、「作品一覧」で元の表示に戻れます。
 
-- [OpenAI — A question in sound](designs/openai-sound-study/README.md)
 - [Umbra — 静かな空に、異変を告げる赤。](designs/umbra/README.md)
+- [OpenAI — A question in sound](designs/openai-sound-study/README.md)
+
+## 作品を追加する
+
+`designs/<theme-id>/` に作品の `index.html`、横縦比3対2の表紙、素材とその説明をまとめます。ルートの [index.html](index.html) で一覧の `li` を複製し、リンクを `designs/<theme-id>/index.html` に変更します。表紙、作品名、紹介文、配色と色数も作品に合わせます。
+
+一覧の並びが「次の作品」の順序になります。[表示と移動の処理](portfolio.js) は一覧のリンクから件数と作品のURLを組み立てます。[スタイル](portfolio.css) と [サイトのシンボル](mark.svg) はポートフォリオ用です。
 
 ## ライセンス
 
