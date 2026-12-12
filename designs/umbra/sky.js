@@ -193,6 +193,7 @@
       if (!width || !height) return;
       const scale = Math.min(2, 2160 / width, 960 / height);
       paint(Math.round(width * scale), Math.round(height * scale), width < 600);
+      document.dispatchEvent(new Event('scenepaint'));
     });
   }).observe(scene);
 })();

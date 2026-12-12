@@ -3,87 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Umbra — Security Design System | design.dev</title>
+  <title>Umbra — ログイン通知の管理 | design.dev</title>
+  <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="board.css">
-  <script src="sky.js" defer></script>
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="../../board/controls.css">
+  <link rel="stylesheet" href="../../board/records.css">
   <script src="board.js" defer></script>
-  <style>body { margin: 0; }</style>
+  <script src="../../board/icons.js" defer></script>
+  <script src="../../board/board.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="../../board/controls.js" defer></script>
+  <script src="../../board/records.js" defer></script>
 </head>
-<body>
-  <main id="umbra" data-scene="signal">
-    <header class="horizon">
-      <div id="umbra-sky" role="img" aria-label="雲海から現れた紺色のドームに、赤い光が灯っている">
+<body data-theme="umbra" data-scene="signal">
+  <main>
+    <header id="overview">
+      <div id="umbra-sky" class="scene" role="img" aria-label="ログイン検知を示す赤い光が点灯したドーム">
         <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
       </div>
-      <div class="identity">
-        <div class="signature"><img src="mark.svg" width="36" height="36" alt="">Security Design System</div>
-        <h1>Umbra</h1>
-        <p>静かな空に、異変を告げる赤。</p>
-      </div>
-      <div class="modes" role="group" aria-label="表示する状態">
-        <button type="button" data-mode="quiet" aria-pressed="false">平常時</button>
-        <button type="button" data-mode="signal" aria-pressed="true">検知時</button>
+      <div class="wrap hero">
+        <div>
+          <div class="signature" lang="en"><img src="mark.svg" width="36" height="36" alt="">Security Design System</div>
+          <h1 lang="en">Umbra</h1>
+          <p>ログインの検知と通知管理</p>
+        </div>
+        <div id="modes"></div>
       </div>
     </header>
-
-    <div class="sheet">
-      <section id="umbra-palette" aria-labelledby="umbra-colors">
-        <div class="heading">
-          <h2 id="umbra-colors"><span>01</span>Color palette</h2>
-          <button class="copy-all" type="button"><i class="copy-icon" aria-hidden="true"></i><span>CSSをコピー</span></button>
-        </div>
-        <div class="swatches">
-          <button type="button" data-color="frost"><b>Frost</b><code>#F0F7FD</code></button>
-          <button type="button" data-color="mist"><b>Mist</b><code>#D3E0ED</code></button>
-          <button type="button" data-color="slate"><b>Slate</b><code>#55738D</code></button>
-          <button type="button" data-color="stratus"><b>Stratus</b><code>#0F2532</code></button>
-          <button type="button" data-color="umbra"><b>Umbra</b><code>#010910</code></button>
-          <button type="button" data-color="signal"><b>Signal</b><code>#F72D32</code></button>
-        </div>
-        <div class="copy-feedback" role="status"></div>
-        <div class="manual-copy" hidden>
-          <label>自動コピーが使えません。選択した値をコピーしてください。<textarea readonly rows="1"></textarea></label>
-          <button type="button">閉じる</button>
-        </div>
-      </section>
-
-      <div class="specimens">
-        <section id="umbra-type" aria-labelledby="umbra-fonts">
-          <h2 id="umbra-fonts"><span>02</span>Typography</h2>
-          <div class="type-samples">
-            <div><div class="serif">Aa</div><b>Times New Roman</b><small>見出し</small></div>
-            <div><div>Aa</div><b>Helvetica Neue</b><small>本文・操作</small></div>
-          </div>
-        </section>
-        <section id="umbra-components" aria-labelledby="umbra-ui">
-          <h2 id="umbra-ui"><span>03</span>Components</h2>
-          <article class="event" aria-label="通知カードの見本">
-            <div class="summary" role="status">
-              <span class="beacon" aria-hidden="true"></span>
-              <div><small class="state"></small><h3></h3></div>
-            </div>
-            <div class="actions">
-              <button class="details" type="button" aria-expanded="false" aria-controls="umbra-data">詳細を見る</button>
-              <button class="ack" type="button">確認済みにする</button>
-            </div>
-            <dl id="umbra-data" hidden>
-              <div><dt>時刻</dt><dd>02:14 JST</dd></div>
-              <div><dt>地域</dt><dd>東京</dd></div>
-              <div><dt>端末</dt><dd></dd></div>
-            </dl>
-          </article>
-        </section>
-      </div>
-      <footer>
-        <div><img src="mark.svg" width="24" height="24" alt="">Umbra</div>
-        <nav aria-label="デザインボードの目次">
-          <a href="#umbra-palette">Palette</a>
-          <a href="#umbra-type">Typography</a>
-          <a href="#umbra-components">Components</a>
-          <a href="#umbra" aria-label="先頭へ戻る">↑</a>
-        </nav>
-      </footer>
-    </div>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
   </main>
 </body>
 </html>

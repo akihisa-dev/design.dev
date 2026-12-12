@@ -1,80 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenAI — A question in sound | design.dev</title>
+  <title>Sound — 波形の表示と保存 | design.dev</title>
+  <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="../../board/base.css">
+  <link rel="stylesheet" href="../../board/board.css">
+  <link rel="stylesheet" href="../../board/controls.css">
+  <link rel="stylesheet" href="../../board/records.css">
+  <script src="board.js" defer></script>
+  <script src="../../board/icons.js" defer></script>
+  <script src="../../board/board.js" defer></script>
   <script src="wave.js" defer></script>
+  <script src="../../board/controls.js" defer></script>
+  <script src="../../board/records.js" defer></script>
 </head>
-<body>
-  <main class="study">
-    <header class="masthead">
-      <div class="masthead-meta"><span>design.dev / 01</span><span>ChatGPT study</span></div>
-      <h1>OpenAI</h1>
-      <p>One open question, a quiet canvas, and room to think.</p>
+<body data-theme="sound" data-scene="mid">
+  <main>
+    <header id="overview">
+      <div id="sound-sky" class="scene" role="img" aria-label="中音の波形">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="wrap hero">
+        <div>
+          <div class="signature" lang="en"><img src="mark.svg" width="36" height="36" alt="">Audio Design System</div>
+          <h1 lang="en">Sound</h1>
+          <p>音の高さと波形の表示</p>
+        </div>
+        <div id="modes"></div>
+      </div>
     </header>
-
-    <section class="demo" aria-labelledby="question">
-      <p class="demo-label">Visual explanation</p>
-      <h2 id="question">Can you<br>draw sound?</h2>
-      <canvas id="wave" width="660" height="340" role="img" aria-label="Blue ribbon of fine lines showing a midrange pitch">Blue ribbon of fine lines.</canvas>
-
-      <form class="composer">
-        <label class="sr-only" for="pitch">Choose a pitch change</label>
-        <span class="composer-plus" aria-hidden="true">+</span>
-        <select id="pitch">
-          <option value="-1">Draw a lower note</option>
-          <option value="1">Draw a higher note</option>
-          <option value="0">Reset the note</option>
-        </select>
-        <button type="submit" aria-label="Draw the selected note"><span aria-hidden="true">↑</span></button>
-      </form>
-      <p id="wave-status" class="demo-caption" role="status">A question in sound</p>
-      <noscript><p class="demo-caption">Enable JavaScript to draw the wave.</p></noscript>
-    </section>
-
-    <section class="specimen" aria-labelledby="palette">
-      <header class="section-head">
-        <h2 id="palette">Palette balance</h2>
-        <span>Study proportions</span>
-      </header>
-      <div class="palette-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <ul class="tiles swatches">
-        <li><span class="chip canvas" aria-hidden="true"></span><div><strong>#F5F5F3</strong><span>Canvas · 44%</span></div></li>
-        <li><span class="chip paper" aria-hidden="true"></span><div><strong>#FFFFFF</strong><span>Paper · 40%</span></div></li>
-        <li><span class="chip ink" aria-hidden="true"></span><div><strong>#111111</strong><span>Ink · 12%</span></div></li>
-        <li><span class="chip wave" aria-hidden="true"></span><div><strong>#4D80B1</strong><span>Wave · 4%</span></div></li>
-      </ul>
-    </section>
-
-    <section class="specimen" aria-labelledby="type">
-      <header class="section-head">
-        <h2 id="type">Type and form</h2>
-        <span>Design tokens</span>
-      </header>
-      <dl class="tiles tokens">
-        <div><dt>Typeface</dt><dd>System sans serif</dd></div>
-        <div><dt>Shape language</dt><dd>Pill composer</dd></div>
-        <div><dt>Hierarchy</dt><dd>Question first</dd></div>
-        <div><dt>Best fit</dt><dd>Chat and exploration</dd></div>
-      </dl>
-    </section>
-
-    <dl class="guidelines">
-      <div><dt>Do</dt><dd>Keep the question, the wave, and the next action on one axis.</dd></div>
-      <div><dt>Avoid</dt><dd>Crowding the question or competing with the wave for attention.</dd></div>
-    </dl>
-
-    <section class="style-note" aria-labelledby="style-note">
-      <h2 id="style-note">Style prompt for AI</h2>
-      <p>Set a short question on white. Draw a ribbon of fine blue lines beneath it. Finish with a pill-shaped composer and a black circular send button.</p>
-    </section>
-
-    <footer>
-      <a class="source" href="https://openai.com/brand/" target="_blank" rel="noopener noreferrer"><strong>Source</strong><span>OpenAI Design Guidelines</span><span aria-hidden="true">↗</span></a>
-      <p>Independent design study</p>
-    </footer>
+    <noscript>デザインボードの表示と操作には JavaScript が必要です。</noscript>
+    <div id="board"></div>
   </main>
 </body>
 </html>

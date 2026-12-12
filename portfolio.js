@@ -80,7 +80,27 @@ function showProject(index) {
 
   const frame = document.createElement('iframe');
   frame.title = project.name;
-  frame.src = project.source;
+  // Keep comparisons on the same section, including links copied from the viewer.
+  const section = /^#[a-z-]+$/.test(location.hash) ? location.hash : '';
+  frame.src = project.source + section;
+  next.hash = section;
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    const sections = [...doc.querySelectorAll('#overview, .spec, .group')];
+    function updateNext() {
+      const atEnd = doc.documentElement.scrollHeight - doc.documentElement.scrollTop <= frame.clientHeight + 2;
+      const current = atEnd ? sections.at(-1) : sections.findLast(node => node.getBoundingClientRect().top <= 100);
+      const hash = current && current.id !== 'overview' ? '#' + current.id : '';
+      next.hash = hash;
+      if (location.protocol !== 'file:' && hash !== location.hash) {
+        history.replaceState(history.state, '', location.pathname + location.search + hash);
+      }
+    }
+    doc.addEventListener('scroll', updateNext, { passive: true });
+    frame.contentWindow.addEventListener('resize', updateNext);
+    requestAnimationFrame(updateNext);
+  });
   viewer.append(frame);
 }
 
