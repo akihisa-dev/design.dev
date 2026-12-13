@@ -1,0 +1,30 @@
+:root {
+  --mist:#E2E6EE; --frost:#F6F8FC; --cobalt:#214FC1; --ice:#75CFFF; --night:#141C2E;
+  --surface:#FFFFFF; --ink:#182238; --muted:#495971; --soft:var(--frost); --line:#C1CADA;
+  --primary:var(--cobalt); --on-primary:#FFFFFF; --accent:var(--cobalt); --focus:#A33900;
+  --sans:"Helvetica Neue",Arial,"Hiragino Sans",sans-serif; --display:var(--sans);
+  --radius:16px; --field-radius:6px; --button-radius:9px; --transition:150ms;
+  --stage:var(--mist); --panel:var(--frost); --ray:var(--cobalt);
+}
+:root[data-appearance=dark]:has([data-theme=orbit]) {
+  --surface:#0D121E; --soft:#202B40; --ink:#F4F8FF; --muted:#BDCAE1; --line:#41516A;
+  --primary:var(--ice); --on-primary:#101C34; --accent:var(--ice); --focus:#FFD082;
+  --stage:var(--night); --panel:var(--soft); --ray:var(--ice);
+}
+#overview, #example .studio {
+  background:radial-gradient(ellipse at 50% 42%,var(--panel),transparent 68%),var(--stage);
+  padding-block:clamp(18px,3vw,50px);
+}
+#example .studio { padding-inline:3%; border-radius:var(--radius) }
+.dock { display:flex; align-items:center; gap:10px; padding:10px 14px; margin-bottom:22px }
+.dock h1 { font:600 24px/1 var(--sans); letter-spacing:-.055em }
+.dock span { font-size:13px; color:var(--muted); border-left:1px solid var(--line); padding-left:12px }
+#modes { margin-left:auto }
+[data-appearance=dark] .dock img { filter:brightness(0) invert(1) }
+@media(max-width:740px) {
+  #overview .wrap { width:94% }
+  .dock { flex-wrap:wrap; margin-bottom:8px; gap:6px }
+  .dock span { display:none }
+  #modes { order:1; width:100% }
+  .dock .save { margin-left:auto }
+}

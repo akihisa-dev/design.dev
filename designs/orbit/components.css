@@ -1,0 +1,57 @@
+.dock,.tool {
+  background:var(--panel); border:1px solid color-mix(in srgb,var(--surface) 60%,transparent);
+  border-radius:var(--radius); box-shadow:0 14px 30px -16px #101D4166,0 2px 5px #101D4112;
+}
+.studio { display:grid; grid-template-columns:21% 58% 21%; align-items:center }
+.tool { padding:clamp(14px,1.7vw,25px); font-size:14px; min-width:0 }
+.tool h3 { display:flex; gap:8px; align-items:center; font-size:15px; margin-bottom:18px }
+.tool h3 svg { color:var(--accent) }
+.tool label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between }
+.tool label + label { margin-top:12px }
+.tool input { width:100%; margin:0; height:36px; min-width:0 }
+.tool output,.angle { color:var(--accent); font-family:var(--mono) }
+:is(.tool,.dock) button {
+  display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px;
+  padding:0 12px; font-size:14px; border-radius:var(--button-radius);
+  transition:background var(--transition),transform var(--transition),box-shadow var(--transition);
+}
+.tool button { width:100%; padding-inline:4px }
+.tool .reset { border-top:1px solid var(--line); margin-top:10px }
+#overview .scene-switch,.tool .choices {
+  display:flex; border-radius:11px; padding:3px; gap:3px; border:0; background:var(--stage); color:var(--ink);
+}
+#overview .scene-switch button { flex:1; white-space:nowrap }
+#overview .scene-switch button::before { display:none }
+.tool .choices { flex-direction:column }
+#overview .scene-switch button[aria-pressed=true],.tool button[aria-pressed=true],.dock .save {
+  color:var(--on-primary); background:var(--primary); font-weight:600;
+}
+:is(.tool,.dock) button:enabled:hover { box-shadow:inset 0 0 0 2px var(--primary),0 3px 8px #10204033 }
+:is(.tool,.dock) button:enabled:active { transform:scale(.96) }
+.viewport { position:relative; text-align:center; min-width:0 }
+.viewport canvas.scene {
+  display:block; position:relative; width:100%; height:auto; z-index:0; cursor:grab;
+  touch-action:none; aspect-ratio:1.16;
+}
+.viewport canvas:active { cursor:grabbing }
+.angle { font-size:22px; display:block; margin-top:-3% }
+.viewport small { font-size:12px; color:var(--muted) }
+#controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:14px; padding-block:32px }
+#controls .tool { scroll-margin-top:100px; padding:16px }
+#controls .angle { margin-top:12px; font-size:18px }
+@media(max-width:900px) {
+  .studio { grid-template-columns:1fr 1fr; gap:12px; align-items:stretch }
+  .viewport { grid-column:1/-1; grid-row:1; width:min(100%,480px); margin:auto }
+  .tool h3 { margin-bottom:8px }
+  .tool label + label { margin-top:4px }
+  .tool { padding:12px; font-size:13px }
+}
+@media(max-width:390px) {
+  .studio { gap:6px }
+  .tool { padding:9px }
+  .tool button { font-size:12px }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.tool,.dock) button { transition:none }
+  :is(.tool,.dock) button:enabled:active { transform:none; text-decoration:underline }
+}
