@@ -1,0 +1,25 @@
+:root {
+  --night:#101E33; --mist:#506F99; --ember:#F76C58; --peach:#FFAB86; --salt:#FFF4DF;
+  --surface:#FAF7F2; --ink:#101E33; --muted:#506078; --soft:#EEEAE5; --line:#D1CBC4;
+  --primary:#193354; --on-primary:#FFFFFF; --accent:#A13824; --focus:#BC4122;
+  --sans:"Hiragino Sans",sans-serif; --display:Georgia,serif;
+  --radius:24px; --field-radius:10px; --button-radius:32px; --transition:220ms;
+}
+:root[data-appearance=dark]:has([data-theme=sirocco]) {
+  --surface:#0D1626; --ink:#FFF4DF; --muted:#B4C5DC; --soft:#192C45; --line:#39506A;
+  --primary:#FFAB86; --on-primary:#101E33; --accent:#FFAB86; --focus:#FFF4DF;
+}
+#overview, #clock { background:var(--night); color:var(--salt); --focus:white }
+.hero { height:clamp(500px,47vw,780px) }
+.hero p { color:inherit }
+.signature img { border:1px solid #ffffff77; border-radius:50% }
+.hero a { font-size:14px; text-underline-offset:6px }
+#overview .scene-switch { background:#081629ab; color:white; font-size:13px }
+#overview .scene-switch button { height:44px; padding-inline:16px }
+#overview .scene-switch button::before { display:none }
+#overview .scene-switch button[aria-pressed=true] { background:var(--salt); color:var(--night) }
+@media(max-width:600px) {
+  .hero { height:580px; justify-content:flex-start; gap:28px }
+  #modes { margin-top:auto }
+  #overview .scene-switch button { padding-inline:clamp(8px,3vw,16px) }
+}

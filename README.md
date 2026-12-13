@@ -10,6 +10,7 @@
 
 - [Orbit — 立方体の回転とライティング](designs/orbit/README.md)
 - [Arclet — 円弧のタイルで作る幾何学模様](designs/arclet/README.md)
+- [Sirocco — 砂丘の集中タイマー](designs/sirocco/README.md)
 - [Rota–16 — 16ステップのリズムマシン](designs/rota/README.md)
 - [Sable — 野生動物の写真選びと階調補正](designs/sable/README.md)
 - [Aoya — 青谷のまち歩きプランナー](designs/aoya/README.md)
