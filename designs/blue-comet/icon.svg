@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#d6d5cc"/></linearGradient>
+    <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#3269af"/><stop offset="1" stop-color="#153b76"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="4"/><feColorMatrix type="saturate" values="0"/></filter>
+    <clipPath id="edge"><rect x="9" y="8" width="222" height="222" rx="48"/></clipPath>
+    <filter id="cast"><feDropShadow dx="0" dy="2" stdDeviation="1" flood-opacity=".6"/></filter>
+  </defs>
+  <rect x="9" y="10" width="222" height="222" rx="48" fill="#a6a498"/>
+  <g clip-path="url(#edge)">
+    <rect width="240" height="240" fill="url(#paper)"/>
+    <g transform="translate(120 119) scale(.88)" fill="url(#blue)" filter="url(#cast)">
+      <circle r="66" fill="none" stroke="url(#blue)" stroke-width="11"/>
+      <g transform="rotate(-42)">
+        <path d="M-105 0H105" stroke="#235BA4" stroke-width="7"/>
+        <circle cx="-105" r="10"/><circle cx="105" r="10"/>
+      </g>
+    </g>
+    <rect width="240" height="240" filter="url(#grain)" opacity=".29"/>
+  </g>
+</svg>

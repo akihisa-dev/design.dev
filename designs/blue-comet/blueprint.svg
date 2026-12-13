@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="#F6F4EB" font-family="monospace" font-size="16">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#82ABDA" opacity=".45"/></pattern>
+    <marker id="end" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto-start-reverse"><path d="M0 0 9 3 0 6Z"/></marker>
+  </defs>
+  <path d="M0 0h640v480H0z" fill="#153B76"/>
+  <path d="M0 0h640v480H0z" fill="url(#grid)"/>
+  <g fill="none" stroke="#F6F4EB">
+    <path d="M16 16H624V464H16Z"/>
+    <path d="M60 240H584M300 34V445" stroke-dasharray="18 4 2 4"/>
+    <circle cx="300" cy="240" r="132" stroke-width="22" stroke-opacity=".25"/>
+    <circle cx="300" cy="240" r="143"/><circle cx="300" cy="240" r="121"/>
+    <g transform="translate(300 240) rotate(-42)">
+      <path d="M-210 0H210" stroke-width="14" opacity=".25"/>
+      <path d="M-191-7H191M-191 7H191"/>
+      <circle cx="-210" r="20"/><circle cx="210" r="20"/>
+      <path d="M-210-22V-55M210-22V-55M-210-49H210" marker-start="url(#end)" marker-end="url(#end)"/>
+      <path d="M-28-49H28" stroke="#153B76" stroke-width="22"/>
+      <text y="-44" text-anchor="middle" stroke="none" fill="#F6F4EB">210</text>
+    </g>
+    <path d="M390 240A90 90 0 0 0 366.88 179.78M476 99h60M300 383v40M443 240v183"/>
+    <path d="M300 412H443" marker-start="url(#end)" marker-end="url(#end)"/>
+  </g>
+  <text x="400" y="206">42°</text><text x="542" y="104">Ø 20</text>
+  <text x="350" y="436">R 71.5</text><text x="34" y="48">BLUE COMET</text>
+  <text x="34" y="442">UNIT / U</text>
+</svg>

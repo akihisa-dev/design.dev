@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="#F6F4EB">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#D6E4F5" stroke-opacity=".35" fill="none"/></pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(48)"><path d="M0 0v10" stroke="#F6F4EB" stroke-width="4"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+    <path id="tick" d="M0-286v16M0 286v-16M-286 0h16M286 0h-16" stroke="#F6F4EB" stroke-width="2"/>
+    <g id="ticks"><use href="#tick"/><use href="#tick" transform="rotate(15)"/><use href="#tick" transform="rotate(30)"/></g>
+    <path id="cross" d="M-10 0h20M0-10v20" stroke="#F6F4EB" stroke-width="2"/>
+    <path id="E" d="M0 0h96v36H40v45h48v36H40v47h56v36H0Z"/>
+  </defs>
+  <path fill="#235BA4" d="M0 0h1200v800H0z"/>
+  <path fill="#153B76" d="M0 800 888 0h312v800Z"/>
+  <path fill="url(#grid)" d="M0 800 888 0h312v800Z"/>
+  <path d="M0 800 888 0M60 80h1080M60 720h1080" fill="none" stroke="#F6F4EB" opacity=".65"/>
+  <g font-family="monospace" font-size="20" letter-spacing="3">
+    <text x="60" y="55">СИНЯЯ КОМЕТА</text>
+    <text x="1140" y="55" text-anchor="end">FIELD NOTES / MD</text>
+    <text x="60" y="766">BLUE COMET</text>
+    <text x="1140" y="766" text-anchor="end">42°</text>
+  </g>
+  <g transform="translate(55 148) scale(.785 1.08)" fill-rule="evenodd">
+    <path d="M0 0h62q48 0 48 47v15q0 26-21 35 24 9 24 38v18q0 47-48 47H0Zm41 34v47h13q16 0 16-16V50q0-16-16-16Zm0 81v51h14q17 0 17-17v-17q0-17-17-17Z"/>
+    <path d="M126 0h41v162h55v38h-96ZM232 0h41v147q0 19 17 19t17-19V0h41v148q0 55-58 55t-58-55Z"/>
+    <use href="#E" x="363"/>
+    <g transform="translate(0 214)">
+      <path d="M116 78H75V54q0-20-17-20T41 54v92q0 20 17 20t17-20v-25h41v26q0 56-58 56T0 147V53Q0-3 58-3t58 56Z"/>
+      <path d="M128 53q0-56 59-56t59 56v94q0 56-59 56t-59-56Zm41 1v92q0 20 18 20t18-20V54q0-20-18-20t-18 20Z"/>
+      <path d="M260 0h52l21 100L354 0h52v200h-37V84l-23 116h-26L297 84v116h-37Z"/>
+      <use href="#E" x="421"/>
+      <path d="M527 0h115v37h-37v163h-41V37h-37Z"/>
+    </g>
+  </g>
+  <g transform="translate(870 364)">
+    <g stroke="#A9C9ED" fill="none">
+      <circle r="278"/><circle r="238" stroke-dasharray="3 7"/><circle r="151"/>
+      <path d="M-320 0h650M0-284v640" stroke-dasharray="22 6 3 6"/>
+    </g>
+    <use href="#ticks"/><use href="#ticks" transform="rotate(45)"/>
+    <g transform="rotate(-42)">
+      <path d="M-730-55H80v110H-730Z" fill="url(#hatch)" opacity=".35"/>
+      <path d="M-730 0h460m-460 27h460m-460-54h460" stroke="#82ABDA" stroke-width="5"/>
+      <circle r="191.4" fill="none" stroke="#F6F4EB" stroke-width="31.9"/>
+      <path d="M-304.5 0h609" stroke="#F6F4EB" stroke-width="20.3"/>
+      <circle cx="-304.5" r="29"/><circle cx="304.5" r="29"/>
+    </g>
+  </g>
+  <use href="#cross" x="60" y="672"/><use href="#cross" x="1140" y="672"/>
+  <path d="M0 0h1200v800H0z" filter="url(#grain)" opacity=".16"/>
+</svg>

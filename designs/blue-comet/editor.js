@@ -2,39 +2,33 @@ const $ = selector => document.querySelector(selector);
 const editor = $('.editor');
 const article = $('article');
 const narrow = matchMedia('(max-width:950px)');
-const folders = ['01_INBOX','02_IDEA','03_WRITING','04_ARCHIVE','TEMPLATE'];
+const folders = ['受信箱','観測記録','機材','過去の記録','ひな形'];
 const documents = [
-  ['プロダクト企画',1,`# プロダクト企画書
+  ['明け方の彗星',1,`# 明け方の彗星
 
-## 1. プロジェクト概要
-このプロジェクトは、知的生産を支援する次世代のテキストエディタアプリケーションを開発することを目的としています。
-ユーザーが思考を整理し、効率的にアウトプットできる環境を提供します。
+## 01　観測条件
+12月13日　04:36 – 05:12
+北側の丘　気温 −2°C　薄曇り
 
-## 2. 背景と課題
-・既存のツールは機能過多で、シンプルさに欠けるものが多い
-・情報の整理と管理が煩雑
-・デバイス間でのシームレスな体験が不足している
+## 02　スケッチメモ
+04:36　雲の切れ間から、淡い光の粒が見えた。
+04:52　双眼鏡では、尾が北西へ扇状に広がって見える。
+05:12　空が明るくなり、尾の輪郭が消えた。
 
-## 3. 解決したいこと
-[x] 直感的なドキュメント管理
-[x] 集中を妨げない執筆環境
-[ ] マルチデバイス対応
-[ ] 拡張可能なエコシステム
+## 03　次回の準備
+[x] 星図に位置を書き込む
+[x] スケッチに方角を入れる
+[ ] 予備の電池を充電する
+[ ] 前日の写真と尾の長さを比べる
 
-## 4. 提供価値
-> 「書くこと」に集中できる。思考を止めない快適な執筆体験。
-
-## 5. 機能一覧
-文書の編集、目次への移動、ファイルの書き出し。
-
-## 6. 今後のスケジュール
-試作版を使って執筆し、操作の流れを確認する。`],
-  ['ユーザーリサーチ',1,'# ユーザーリサーチ\n\n## 質問\n長い原稿の中で、書きかけの段落をどう探しますか？'],
-  ['アイデアスケッチ',1,'# アイデアスケッチ\n\n## 目次\n見出しを選ぶと本文の同じ位置に移動する。'],
+## 04　申し送り
+> 東の稜線に雲がかかる前に撮影を始める。`],
+  ['月の稜線',1,'# 月の稜線\n\n## 19:40\n欠け際のクレーターを描く。'],
+  ['流星の記録',1,'# 流星の記録\n\n## 北の空\n21:34　淡い光が西へ流れた。'],
   ['メモ',0,'# メモ\n'],
-  ['下書き',2,'# 下書き\n'],
-  ['初稿',3,'# 初稿\n'],
-  ['議事録',4,'# 議事録\n\n## 議題\n\n## 決定事項\n']
+  ['持ち物',2,'# 持ち物\n[ ] 三脚\n[ ] 双眼鏡'],
+  ['夏の星図',3,'# 夏の星図\n'],
+  ['観測票',4,'# 観測票\n\n## 時刻と場所\n\n## 観測結果\n']
 ].map(([name,folder,text],i)=>({name:name+'.md',folder,text,favorite:i===1}));
 let current=documents[0], filter=0, recent=[], active=0;
 const expanded=new Set([1]);
@@ -102,6 +96,12 @@ function stats() {
     const check=row.querySelector('input');
     return (check?(check.checked?'[x] ':'[ ] '):'')+row.lastChild.textContent;
   }).join('\n');
+  const checks=article.querySelectorAll('input');
+  const done=article.querySelectorAll(':checked').length;
+  $('.storage').hidden=!checks.length;
+  $('progress').max=checks.length||1;
+  $('progress').value=done;
+  $('#done').textContent=done+' / '+checks.length;
   const n=Array.from(current.text).length;
   $('#count').textContent=n.toLocaleString();
   $('#lines').textContent=rows.length;
@@ -210,7 +210,7 @@ function create(name) {
   documents.push(doc);
   $('.filters button').click();
   openDoc(doc);
-  location.hash='overview';
+  location.hash='example';
   article.lastChild.lastChild.focus();
 }
 $('#add').onclick=()=>{
@@ -230,11 +230,37 @@ $('form').onsubmit=e=>{
   create(name);
 };
 openDoc(current);
-for(const [name,code] of Object.entries({主色:'3261A1',補助色:'6C8BB7',背景:'F2F1EE',パネル:'E7E7E7',選択面:'DDDEDF',罫線:'C3C8CE',境界:'A4AEBD',本文:'232B36',補助文字:'89909A'})){
-  const el=document.createElement('span');
-  el.style.setProperty('--swatch','#'+code);
-  el.textContent=name+' #'+code;
+const colors=[
+  ['軌道','235BA4','主操作・見出し'],['夜空','153B76','設計図・表紙'],
+  ['薄明','82ABDA','暗い面の強調'],['観測紙','F6F4EB','本文の背景'],
+  ['霧','E6E9EA','左右のパネル'],['方眼','B9C6D3','欄の境界'],
+  ['鉛筆','1A293F','本文'],['青墨','4C627A','行番号・注記']
+];
+for(const [name,code,role] of colors){
+  const el=button('',async()=>{
+    try{
+      await navigator.clipboard.writeText('#'+code);
+      $('#copied').textContent=name+'　#'+code+' をコピーしました。';
+    } catch {
+      $('#copied').textContent='コピーできません。次のコードを選択してください。 #'+code;
+    }
+  });
+  el.innerHTML='<i style="background:#'+code+'"></i><b>'+name+'</b><code>#'+code+'</code><small>'+role+'</small>';
   $('.colors').append(el);
+}
+const variants=document.querySelectorAll('.variants button');
+for(const item of variants) {
+  item.onclick=()=>{
+    variants.forEach(v=>v.setAttribute('aria-pressed',v===item));
+    $('#preview').src=item.dataset.src;
+    $('#preview').alt='ブルーコメットのロゴ　'+item.textContent;
+    $('#vector').href=item.dataset.src;
+  };
+}
+for(const [selector,label] of [['.filters button','文書'],['#favorite','お気に入り'],['.filters button:last-child','履歴'],['#menu','一覧'],['#info','記録情報'],['#save','保存']]){
+  const item=document.createElement('span');
+  item.append($(selector+' svg').cloneNode(true),label);
+  $('.symbols').append(item);
 }
 if(parent!==window){
   const origin=location.protocol==='file:'?'*':location.origin;
