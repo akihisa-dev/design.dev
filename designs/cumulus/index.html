@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumulus — 積雲の光と影を見比べる</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="light.js"></script>
+<main>
+  <header id="overview">
+    <div id="sky">
+      <img src="day.jpg" alt="右上から光を浴びる白い積雲">
+      <img class="on" src="dusk.jpg" alt="縁が桃色に輝く夕暮れの積雲">
+      <img src="night.jpg" alt="左から月光を浴びる青い積雲">
+    </div>
+    <div class="bar">
+      <div><h1>Cumulus</h1><a href="#example">積雲の光と影を見比べる</a></div>
+      <div class="choices" role="group" aria-label="空の光"></div>
+    </div>
+  </header>
+  <nav aria-label="目次">
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+    <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+  </nav>
+  <section class="spec" id="palette"><h2>配色</h2>
+    <div class="colors">
+      <div style="--c:#161C35">夜空・本文<br>#161C35</div>
+      <div style="--c:#446B9D">青空・境界線<br>#446B9D</div>
+      <div style="--c:#A85666">夕影・エラー<br>#A85666</div>
+      <div style="--c:#FFA66B">夕日・選択<br>#FFA66B</div>
+      <div style="--c:#F4F6FC">薄雲・背景<br>#F4F6FC</div>
+    </div>
+  </section>
+  <section class="spec" id="type"><h2>書体</h2>
+    <h3 class="sample">Cumulus</h3>Georgia · 40–100 px
+    <p>雲の縁に光が集まる　／　システム標準・本文 16 px</p>
+    <code>50%　／　等幅・数値 16 px</code>
+  </section>
+  <section class="spec" id="layout"><h2>寸法</h2>
+    <dl><dt>画像比率</dt><dd>3 ∶ 2</dd><dt>選択ボタンの高さ</dt><dd>48 px</dd><dt>アイコンと文字の間隔</dt><dd>8 px</dd></dl>
+  </section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <article class="group" id="actions"><h3>ボタン</h3>
+      <div class="row"><button id="flip">左右を入れ替える</button><button id="undo" disabled>元に戻す</button><span role="status" id="order">昼 ／ 夕暮れ</span></div>
+    </article>
+    <article class="group" id="inputs"><h3>入力と選択</h3>
+      <form class="row" novalidate><label>左の表示幅 <input type="number" required min="0" max="100" value="50"> %</label><button>適用</button></form>
+      <p role="alert" id="error"></p><div class="meter"><div></div></div>
+    </article>
+    <article class="group" id="navigation"><h3>ナビゲーション</h3>
+      <div class="choices" role="group" aria-label="光の方向"></div><p role="status" id="direction"></p>
+    </article>
+    <article class="group" id="feedback"><h3>通知とダイアログ</h3>
+      <div class="row"><button id="reset">部品を初期化</button><span role="status" id="notice"></span></div>
+    </article>
+    <article class="group" id="data"><h3>データ表示</h3>
+      <dl><dt>光</dt><dd>夕暮れ</dd><dt>光源</dt><dd>右奥</dd><dt>左の表示幅</dt><dd><code>50%</code></dd></dl>
+    </article>
+  </section>
+  <section class="spec" id="example"><h2>画面例</h2>
+    <h3>昼の雲と比較</h3>
+    <div class="row"><strong>左　昼</strong><div class="choices" role="group" aria-label="右の光"></div></div>
+    <div class="compare">
+      <img src="day.jpg" alt="昼の積雲">
+      <img id="right" src="dusk.jpg" alt="夕暮れの積雲">
+      <div class="line"></div>
+      <input aria-label="昼の表示幅" type="range" value="50" min="0" max="100">
+    </div>
+    <div class="row"><output>昼 50% ／ 夕暮れ 50%</output><button id="center" disabled>中央に戻す</button></div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <p>雲を描くときの陰影の参考に、右側の光を選び、境界をドラッグするか矢印キーで動かします。</p>
+    <p>比較中は雲の位置と倍率を固定します。選択中の光はチェックと色で示し、画像には文字を重ねません。</p>
+  </section>
+</main>
+<dialog aria-labelledby="question"><h3 id="question">ボタン、表示幅、光の選択を初期値に戻しますか？</h3>
+  <form method="dialog" class="row"><button autofocus>キャンセル</button><button value="ok">戻す</button></form>
+</dialog>
+</html>
