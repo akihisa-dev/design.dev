@@ -1,0 +1,65 @@
+* { box-sizing:border-box }
+:root { --paper:#f5efd3; --ink:#141714; --blue:#255f84; --orange:#ff5019; --gold:#ffad40 }
+.dark { --paper:#141714; --ink:#f5efd3 }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 Arial,"Hiragino Kaku Gothic ProN",sans-serif }
+header { position:relative; height:min(66.667vw,81svh); min-height:340px; color:#141714; container-type:size }
+canvas { width:100%; height:100%; display:block }
+.title { position:absolute; inset:8% 0 auto; text-align:center }
+.title img { width:min(9cqh,12cqw) }
+h1,.lockup { font-weight:900; letter-spacing:-.085em; line-height:1 }
+h1 { font-size:min(22cqh,24cqw); margin:0 .08em .12em 0 }
+.title strong { font-size:clamp(14px,3cqh,3cqw); letter-spacing:.18em }
+nav,.controls,.row,.colors,.lockup,.channel { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+nav { position:sticky; top:0; z-index:1; background:var(--ink); color:var(--paper); justify-content:center; gap:0; padding:6px }
+a { color:inherit; text-decoration:none; padding:12px; font-weight:bold }
+a:hover,button:enabled:hover { background:var(--gold); color:#141714 }
+:focus-visible { outline:3px solid var(--orange); outline-offset:3px }
+nav :focus-visible { outline-offset:-3px }
+section { width:min(1080px,90%); margin:auto; padding:48px 0; border-bottom:2px solid; scroll-margin-top:72px }
+h2 { font-size:1.5rem; margin:0 0 28px; display:flex; align-items:center; gap:16px }
+h2:before { content:""; width:34px; height:22px; background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px); transform:skew(-18deg); margin-left:4px }
+.colors>div { flex:1 0 110px; font-family:monospace }
+.colors>div:before { content:""; display:block; height:90px; border:2px solid var(--ink); background:var(--c); margin-bottom:10px }
+.row { justify-content:space-between }
+b { display:block; font-size:clamp(2rem,5vw,4rem) }
+.mono,output { font-family:monospace }
+.lockup { font-size:4rem; gap:.22em }
+.lockup img { width:1em }
+svg { width:2em; vertical-align:middle; margin-right:8px; fill:none; stroke:currentColor; stroke-width:2.4 }
+button,input,dialog { color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:0; font:inherit; font-weight:bold; min-height:48px; padding:8px 16px }
+button { cursor:pointer; box-shadow:0 4px var(--ink); transition:transform .1s }
+button:active:enabled { transform:translateY(4px); box-shadow:none }
+button:disabled { opacity:.5; cursor:default; box-shadow:none }
+.hot { background:var(--orange); color:#141714 }
+[aria-pressed=true] { background:var(--blue); color:white }
+[aria-pressed=true]:before { content:"✓ " }
+.controls { margin:12px 0 }
+#minutes { width:7em }
+[aria-invalid=true],.error { border-left:6px solid var(--orange); padding-left:8px }
+.deck { padding:clamp(12px,4vw,44px); border:3px solid; box-shadow:6px 6px }
+.deck .lockup { font-size:2.5rem }
+#presets { margin:32px 0 }
+#channels { margin-bottom:28px }
+.channel { padding:16px 0; border-block:2px solid; font-weight:bold }
+.channel+.channel { border-top:none }
+.channel span { min-width:7em }
+output { font-size:1.5rem; margin-left:auto }
+[type=range] { flex:1; min-width:110px; margin:0; padding:0; cursor:pointer; appearance:none; border:none; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5%) center/100% 22px no-repeat,linear-gradient(to right,var(--gold) var(--level),transparent 0) center/100% 14px no-repeat }
+[type=range]::-webkit-slider-thumb { appearance:none; width:22px; height:44px; border:3px solid var(--ink); background:var(--orange) }
+[type=range]::-moz-range-thumb { width:18px; height:38px; border:3px solid var(--ink); background:var(--orange) }
+dialog::backdrop { background:#141714b0 }
+@media(max-width:850px) {
+  nav { position:static; font-size:.875rem }
+  a { padding:12px 8px }
+  section { scroll-margin-top:0 }
+  button { padding:8px 10px }
+}
+@media(max-width:550px) {
+  [type=range] { flex-basis:100%; order:3 }
+  .title { top:5% }
+  h1 { font-size:18cqh }
+  .title strong { letter-spacing:.06em; background:#f5efd3; padding:3px }
+  #presets { gap:6px }
+  #presets button { font-size:.875rem; padding:6px }
+}
+@media(prefers-reduced-motion:reduce) { button { transition:none } }

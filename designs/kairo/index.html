@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo — 環境音ミキサー</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="street.js"></script>
+<script defer src="mixer.js"></script>
+<main>
+  <header id="overview">
+    <canvas aria-hidden="true" width="2880" height="1920"></canvas>
+    <div class="title">
+      <img src="mark.svg" alt="">
+      <h1>Kairo</h1>
+      <strong>街の環境音ミキサー</strong>
+    </div>
+  </header>
+  <nav aria-label="目次">
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#logo">ロゴ</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+    <button id="mode">ダーク</button>
+  </nav>
+  <section class="spec" id="palette"><h2>配色</h2>
+    <div class="colors">
+      <div style="--c:#f5efd3">紙面<br>#F5EFD3</div><div style="--c:#141714">墨線<br>#141714</div>
+      <div style="--c:#ff5019">再生・警告<br>#FF5019</div><div style="--c:#255f84">選択<br>#255F84</div><div style="--c:#ffad40">音量<br>#FFAD40</div>
+    </div>
+  </section>
+  <section class="spec" id="type"><h2>書体</h2>
+    <div class="row"><div><b>高架下</b>ヒラギノ角ゴシック / 太字</div><div><b>Kairo</b>Arial / Bold</div><div><b class="mono">068 %</b>等幅数字 / 音量</div></div>
+  </section>
+  <section class="spec" id="layout"><h2>寸法</h2>
+    <div class="row"><span>罫線 2 px</span><span>角丸 0 px</span><span>間隔 12 px</span><span>操作高さ 48 px 以上</span></div>
+  </section>
+  <section class="spec" id="logo"><h2>ロゴ</h2>
+    <div class="lockup"><img src="mark.svg" alt="音波と道路を組み合わせたシンボル">Kairo</div>
+  </section>
+  <section class="spec" id="icons"><h2>アイコン</h2>
+    <div class="row">
+      <span><svg viewBox="0 0 32 32" aria-hidden="true"><path id="rain" d="M3 6h26M10 10l-6 10m15-10L9 27m19-17-6 10m-2 3-2 4"/></svg>雨</span>
+      <span><svg viewBox="0 0 32 32" aria-hidden="true"><path id="train" d="M6 4h20v18H6zM6 15h20M16 4v11M10 22l-5 7m17-7 5 7M9 19h3m8 0h3"/></svg>電車</span>
+      <span><svg viewBox="0 0 32 32" aria-hidden="true"><path id="city" d="M2 28h28M5 28V12h9v16m0-18V4h11v24M18 10h3m-3 6h3m-3 6h3M8 18h3m-3 5h3"/></svg>街</span>
+    </div>
+  </section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <form novalidate>
+      <label for="minutes">停止タイマー（分）</label>
+      <div class="controls">
+        <input id="minutes" type="number" min="1" max="60" required aria-describedby="feedback" placeholder="1〜60">
+        <button class="hot">設定</button><button type="button" id="cancel" disabled>解除</button>
+      </div>
+      <p id="feedback" role="status">設定すると、指定時間後に下のミキサーが停止します。</p>
+    </form>
+    <div id="sample"></div>
+  </section>
+  <section class="spec" id="example"><h2>画面例</h2>
+    <div class="deck">
+      <div class="row"><div class="lockup"><img src="mark.svg" alt="">Kairo</div><span id="state" role="status">停止中</span></div>
+      <div class="controls" id="presets" role="group" aria-label="音量の組み合わせ">
+        <button aria-pressed="true">雨の駅前</button><button aria-pressed="false">高架下</button><button aria-pressed="false">大通り</button>
+      </div>
+      <div id="channels"></div>
+      <div class="controls"><button id="play" class="hot">再生</button><button id="reset">初期値に戻す</button></div>
+    </div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <p>音量は目盛りと百分率を併記します。矢印キーで 1% ずつ調整できます。</p>
+    <p>選択した組み合わせにはチェックを付けます。音量を個別に変えると選択が外れます。</p>
+    <p>背景の線画は表紙に限り、操作面には単色の地と太い罫線を使います。</p>
+  </section>
+</main>
+<dialog aria-labelledby="question">
+  <h3 id="question">音量を「雨の駅前」に戻しますか？</h3>
+  <button id="keep">キャンセル</button> <button id="restore" class="hot">戻す</button>
+</dialog>
+</html>
