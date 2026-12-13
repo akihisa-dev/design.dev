@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonwake — 眠る前の環境音プレーヤー</title>
+<link rel="stylesheet" href="style.css">
+<script src="player.js" defer></script>
+<header id="overview">
+  <div class="brand"><i data-icon="波"></i> NIGHT SOUNDS</div>
+  <h1>Moonwake</h1>
+  <p>眠る前の環境音プレーヤー</p>
+  <div class="row" id="listen"></div>
+  <a href="#example">音とタイマーを設定</a>
+</header>
+<nav aria-label="目次">
+  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+  <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+</nav>
+<main>
+  <section class="spec" id="palette"><h2>配色</h2><div class="grid"></div></section>
+  <section class="spec" id="type"><h2>書体</h2>
+    <div class="row"><em>Moonwake</em> Georgia Italic · 48–148 px</div>
+    <div class="row"><strong>眠る前の音</strong> ヒラギノ角ゴ · 16 px</div>
+    <div class="row"><time>30:00</time> Arial · 等幅数字 24 px</div>
+  </section>
+  <section class="spec" id="layout"><h2>寸法</h2>
+    <div class="row"><span>操作の高さ　44 px 以上</span><span>操作間隔　16 px</span><span>本文幅　最大 1080 px</span></div>
+  </section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <article class="group" id="actions"><h3>ボタン</h3><div class="row" data-controls="play stop"></div></article>
+    <article class="group" id="inputs"><h3>入力と選択</h3><div data-controls="volume"></div></article>
+    <article class="group" id="navigation"><h3>ナビゲーション</h3><div class="row" data-controls="sounds"></div></article>
+    <article class="group" id="feedback"><h3>通知とダイアログ</h3><div class="row" data-controls="timer"></div></article>
+    <article class="group" id="data"><h3>データ表示</h3><div data-controls="display"></div></article>
+  </section>
+  <section class="spec" id="example"><h2>画面例</h2>
+    <div class="player">
+      <em>Moonwake</em>
+      <div class="row" data-controls="sounds"></div>
+      <div data-controls="display"></div>
+      <div class="row" data-controls="play stop"></div>
+      <div data-controls="volume"></div>
+      <div class="row" data-controls="timer"></div>
+    </div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <p>再生は手動で始めます。音の切り替えでは音量と残り時間を保ちます。</p>
+    <p>選択中の音には下線を引き、再生状態は文字でも示します。音量は端末の設定に対する割合です。</p>
+    <p>タイマーは再生中だけ進みます。停止すると設定時間に戻ります。各見本と画面例は同じ音源を操作します。</p>
+  </section>
+</main>
+<dialog aria-labelledby="title">
+  <form novalidate>
+    <h3 id="title">スリープタイマー</h3>
+    <label>再生時間（1〜120分）<input type="number" min="1" max="120" required aria-describedby="error"></label>
+    <p id="error" role="alert"></p>
+    <div class="row"><button type="button">戻る</button><button class="apply">設定</button></div>
+  </form>
+</dialog>
+<p id="failure" role="alert"></p>
+</html>
