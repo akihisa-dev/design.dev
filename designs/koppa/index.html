@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koppa 木片の配色帳</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="wood.js"></script>
+<script defer src="board.js"></script>
+<header id="overview">
+  <div><strong class="label">木工室　／　配色帳</strong>
+    <h1>Koppa<span>.</span></h1>
+    <p>五つの木片を、好きな色順で。</p>
+    <a class="solid" href="#example">積んでみる</a>
+  </div>
+  <div id="art" role="img" aria-label="朱、緑、黄、青、白木の順で重なる木片"></div>
+</header>
+<nav aria-label="目次">
+  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+</nav>
+<main>
+<section class="spec" id="palette"><h2>配色</h2><div id="swatches"></div></section>
+<section class="spec" id="type"><h2>書体</h2><div class="row">
+<div><b class="serif">Koppa.</b><p>作品名　Georgia Bold</p></div>
+<div><b class="jp">木片を積む</b><p>見出し　ヒラギノ角ゴシック 700</p></div>
+<div>下から順に重ねます。<p>本文　システム標準 16px / 1.7</p></div>
+</div></section>
+<section class="spec" id="layout"><h2>寸法</h2><div class="row" id="sizes"></div></section>
+<section class="spec" id="icons"><h2>アイコン</h2><div class="row" id="symbols"></div></section>
+<section class="spec" id="components"><h2>コンポーネント</h2>
+<div class="grid">
+<div class="group" id="actions"><h3>ボタン</h3><div class="row"><button class="solid" id="add">積む</button><button id="undo">戻す</button></div><output id="quantity"></output></div>
+<div class="group" id="inputs"><h3>入力と選択</h3><label>段数（1〜5）<input type="number" min="1" max="5" required value="3" aria-describedby="error"></label><output id="error"></output></div>
+<div class="group" id="navigation"><h3>ナビゲーション</h3><div id="tabs" class="row"></div><output id="position"></output></div>
+<div class="group" id="feedback"><h3>通知とダイアログ</h3><button id="clear">段数をリセット</button><output id="notice" role="status"></output></div>
+<div class="group" id="data"><h3>データ表示</h3><div id="meter"></div></div>
+</div></section>
+<section class="spec" id="example"><h2>画面例</h2>
+<div class="studio">
+<div id="stack" role="img"></div>
+<div class="panel"><h3>木片の配色帳</h3>
+<div id="sets" class="row"></div>
+<p>次の木片の色</p><div id="choices" class="row"></div>
+<output id="order"></output>
+<div class="row"><button class="solid" id="place">積む</button><button id="remove">戻す</button><button id="reset">全て外す</button></div>
+</div></div></section>
+<section class="spec" id="usage"><h2>使用ルール</h2>
+<p>木片の正面に基準色を置き、上面は明るく、右側面は暗くします。</p>
+<p>色を選ぶときは色名とチェックを併記し、積んだ順番は下から読み上げます。</p>
+<p>一段ずつ戻す操作は即時に反映し、全段を外す前には確認を挟みます。</p></section>
+</main>
+<dialog><h3></h3><form method="dialog" class="row"><button value="cancel" autofocus>キャンセル</button><button class="solid" value="ok">実行</button></form></dialog>
+</html>
