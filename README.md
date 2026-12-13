@@ -8,6 +8,7 @@
 
 一覧と各作品の上部にある月・太陽のボタンでライトとダークを切り替えます。「次の作品」「作品一覧」に移動しても選択が続きます。作品を単独で開いた場合は目次から切り替えられます。
 
+- [Dotto — 網点で描く風景の壁紙](designs/dotto/README.md)
 - [Orbit — 立方体の回転とライティング](designs/orbit/README.md)
 - [Arclet — 円弧のタイルで作る幾何学模様](designs/arclet/README.md)
 - [Sirocco — 砂丘の集中タイマー](designs/sirocco/README.md)

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotto — 網点で描く風景 | design.dev</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="../../board/base.css">
+<link rel="stylesheet" href="../../board/board.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="components.css">
+<script defer src="board.js"></script>
+<script defer src="../../board/board.js"></script>
+<script defer src="landscape.js"></script>
+<script defer src="components.js"></script>
+<body data-theme="dotto" data-scene="trees">
+<main>
+  <header id="overview">
+    <div class="wrap hero">
+      <div class="signature"><img src="mark.svg" width="42" height="42" alt="">Halftone Press</div>
+      <div><h1>Dotto</h1><p>網点で描く風景の壁紙</p></div>
+      <div id="modes"></div>
+      <a href="#components">網点を調整する ↓</a>
+      <div class="scene" role="img"><canvas width="1200" height="1500"></canvas></div>
+    </div>
+  </header>
+  <noscript>風景の描画には JavaScript が必要です。</noscript>
+  <div id="board"></div>
+</main>
+</body>
+</html>
