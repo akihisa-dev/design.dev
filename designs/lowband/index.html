@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lowband — 月面の受信観測</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="landscape.js"></script>
+<script defer src="console.js"></script>
+<main>
+<header id="overview">
+  <div class="scene">
+    <div class="plate">
+    <canvas width="1600" height="900" role="img" aria-label="青い地平線を背に月面に並ぶ3基のアンテナ"></canvas>
+    <div class="target" aria-hidden="true"></div>
+    </div>
+    <div class="stamp">LB / 004　　LUNAR ARRAY</div>
+    <h1>Lowband</h1>
+    <p>月面の受信観測</p>
+  </div>
+  <div class="panel"></div>
+</header>
+<nav aria-label="目次">
+  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+  <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+</nav>
+<section class="spec" id="palette"><h2>配色</h2><div class="colors"></div></section>
+<section class="spec" id="type"><h2>書体</h2>
+  <div class="samples"><div><strong>Lowband</strong>Arial Bold / 48–136 px</div>
+  <div><strong>受信強度</strong>システム書体 / 16 px</div><div><strong>0.004</strong>Menlo / 32 px</div></div>
+</section>
+<section class="spec" id="layout"><h2>寸法</h2>
+  <div class="samples"><div><i></i>8 px　操作の間隔</div><div><i></i>24 px　パネルの余白</div><div><i></i>48 px　ボタンの高さ</div></div>
+</section>
+<section class="spec" id="icons"><h2>アイコン</h2><div class="samples"></div></section>
+<section class="spec" id="components"><h2>コンポーネント</h2>
+  <h3>観測局と受信値</h3><div class="panel"></div>
+  <h3>記録の操作</h3>
+  <div class="actions"><button disabled>記録済み</button><button class="clear">記録を消去</button></div>
+</section>
+<section class="spec" id="example"><h2>画面例</h2>
+  <article>
+    <h3>受信ログ <small>シミュレーション</small></h3>
+    <div class="panel"></div>
+    <form novalidate>
+      <label for="note">観測メモ（1〜24文字）</label>
+      <div class="actions"><input id="note" aria-describedby="error" placeholder="例　地平線付近で安定"><button class="save">記録する</button></div>
+      <div id="error" role="alert"></div>
+    </form>
+    <ol></ol>
+    <div class="actions"><output>記録なし</output><button class="clear" disabled>記録を消去</button></div>
+  </article>
+</section>
+<section class="spec" id="usage"><h2>使用ルール</h2>
+  <ul><li>観測局を選ぶと、全パネルの受信値と冒頭の照準が切り替わります。選択中の局にはチェックを付けます。</li>
+  <li>受信強度は mV（ミリボルト）単位で小数第3位まで表示し、局ごとの微差を読み比べられるようにします。</li>
+  <li>記録は新しい順に並べます。全件消去の前に件数を示し、取り消せるようにします。</li></ul>
+</section>
+</main>
+<dialog aria-labelledby="question"><h3 id="question"></h3><form method="dialog" class="actions"><button autofocus>キャンセル</button><button value="delete" class="save">消去する</button></form></dialog>
+</html>
