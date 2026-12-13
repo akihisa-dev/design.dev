@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="light.js"></script>
 <script defer src="board.js"></script>
+<script defer src="marks.js"></script>
 <header>
   <a class="brand" href="#overview"><img src="mark.svg" alt=""><span><b>Google</b> Design</span></a>
   <small>Independent study</small>
@@ -21,7 +22,7 @@
       <p class="kicker">Spotlight <span></span> Branding</p>
       <h1 lang="en">Google in<br>the AI era</h1>
       <p>四色の光は、AI が応答する瞬間をどう伝えるか。</p>
-      <div class="row"><button class="primary" data-read="0">特集を読む</button><button data-save="0"></button></div>
+      <div class="row"><button class="primary" data-read="0">特集を読む</button><a href="#icons">アイコンの動き</a><button data-save="0"></button></div>
     </div>
     <div><div class="light"><canvas width="900" height="900" role="img" aria-label="青から緑、黄、赤へと光が重なるねじれた帯"></canvas><button id="play"></button></div>
       <div class="row" id="states" role="group" aria-label="応答の動きの見本">
@@ -56,7 +57,22 @@
     <p>記事と対話を表す吹き出しに、Design の頭文字を重ねた研究用のマークです。</p>
     <a href="mark.svg" download>SVG をダウンロード</a>
   </section>
-  <section class="spec" id="icons"><h2>アイコン</h2><div id="symbols"></div></section>
+  <section class="spec" id="icons"><h2>アイコン</h2>
+    <div class="marks">
+      <div id="detail" class="zoom" aria-hidden="true"><div class="focus"></div></div>
+      <div id="collection" role="group" aria-label="拡大するマーク"></div>
+      <div id="idea" role="img" aria-label="小さな光から輪郭が現れる電球"></div>
+      <div id="page" role="img" aria-label="下から文字と折り目が現れる文書"></div>
+      <div id="ribbon" aria-hidden="true"></div>
+    </div>
+    <div class="timeline">
+      <button id="transport" class="primary">再生</button>
+      <input type="range" id="scrub" min="0" max="320" value="0" aria-label="アイコンの再生位置">
+      <span id="stamp"></span>
+    </div>
+    <div class="row"><strong id="selectedMark" aria-live="polite"></strong><button id="scaleMark" aria-pressed="true">細部を拡大</button><button id="copyMark">SVG をコピー</button></div>
+    <p>中央のマークを選ぶと左上に表示します。文書は下から折り目へ、電球は中心から外へ。動きの起点を変え、最後に輪郭をくっきりさせます。</p>
+    <h3>操作用のアイコン</h3><div id="symbols"></div></section>
   <section class="spec" id="components"><h2>コンポーネント</h2>
     <div class="grid">
       <div class="group" id="actions"><h3>ボタン</h3><div class="row"><button class="primary" data-read="1">記事を読む</button><button data-save="1"></button></div><p>Making Google Sans Flex</p></div>

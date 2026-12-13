@@ -176,3 +176,64 @@ dialog[open]{animation:enter .28s cubic-bezier(.15,.75,.2,1)}
 #body .experiment{scroll-margin:16px}
 @media(min-width:901px){#overview{min-height:calc(100svh - 64px)}}
 @media(max-width:720px){#overview p:not(.kicker){max-width:18em;text-wrap:balance}}
+
+/* Keep the small silhouettes stationary while the close-ups resolve. */
+.marks {
+  display:grid;
+  grid-template-columns: 30fr 39fr 26fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(6px,1.3vw,24px);
+  aspect-ratio:16/9;
+  max-height:64svh;
+  margin:auto;
+}
+.marks>div {
+  border-radius:clamp(12px,2vw,34px);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#000;
+  min-height:0;
+  min-width:0;
+}
+.marks svg {width:100%;height:100%;display:block}
+.marks>div:not(#collection){position:relative}
+.marks>div:where(:not(#collection)) svg {position:absolute;width:65%;height:70%}
+#detail svg{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#detail.zoom svg{transform:scale(3.2) translate(17%,20%)}
+#collection{grid-area:1/2/3/3;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);padding:2%}
+#collection button {
+  width:100%;height:100%;min-height:0;min-width:0;
+  border-radius:22%;position:relative;background:none!important;
+}
+#collection button svg{position:absolute;width:56%;height:65%;transition:transform .22s}
+#collection button[aria-pressed=true]::after {
+  content:"";position:absolute;bottom:2%;width:18%;height:3px;background:white;border-radius:3px;
+}
+#collection button:hover svg{transform:scale(1.13)}
+#collection button:focus-visible{outline-offset:-3px}
+#idea{background:#3b001e}
+#page{background:#040c36}
+#ribbon{background:#400407}
+.marks #ribbon svg{width:165%;height:165%;left:-7%;top:-5%}
+#transport{flex:none;white-space:nowrap}
+#icons{padding-top:36px}
+#icons h2{margin-bottom:24px}
+#overview .row a{padding:12px 0}
+.timeline{display:flex;align-items:center;gap:16px;margin:20px 0}
+#scrub{margin:0;min-width:40px;cursor:pointer}
+#stamp{white-space:nowrap;font-variant-numeric:tabular-nums}
+#icons h3{margin-top:52px}
+#selectedMark{min-width:4em}
+@media(max-width:760px),(max-height:500px){
+  .marks{aspect-ratio:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;max-height:none}
+  #collection{grid-area:2/1/3/3;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,clamp(50px,14vw,90px))}
+  .marks>div:not(#collection){aspect-ratio:1.25;width:100%}
+  .timeline{gap:8px}
+  #stamp{font-size:.88rem}
+  #selectedMark{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#detail svg,#collection button svg{transition:none}}
+
+#detail:not(.zoom) .focus{filter:none!important;transform:none!important}
+#detail .focus{position:absolute;inset:0;display:grid;place-items:center}

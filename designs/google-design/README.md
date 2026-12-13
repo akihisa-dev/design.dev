@@ -10,6 +10,12 @@
 - [絵文字の縮小試験](https://design.google/library/noto-3d-emoji-design)、[移動の見せ方](https://design.google/library/making-motion-meaningful)、[視線と操作性の研究](https://design.google/library/expressive-material-design-google-research) は、それぞれ記事中で縮小、削除、強調を試せます。比較用の独自見本であり、元の調査結果を再測定したものではありません。
 - [アイコンの塗り](https://developers.google.com/fonts/docs/material_symbols)、[タッチ領域](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)、[言語と図の併用](https://design.google/library/designing-global-accessibility-part-1) を参考に、保存の塗りと通知、24px の図形と原則48px の操作領域を組み合わせました。
 
+## アイコンの動き
+
+[アイコン](index.html#icons) は Google Design の短編映像で観察した文書の出現（約0.4〜1秒）と電球の発光（約1.5〜2.2秒）を、独自の図形と3.2秒の比較用ループに再構成しています。映像や切り出した画像は同梱していません。
+
+[15個のマークと動き](marks.js) のうち、中央のマークを選ぶと左上の見本が切り替わります。「細部を拡大」で輪郭を確認でき、選択したマークを静止 SVG としてコピーできます。再生位置を動かすと一時停止します。動きを減らす設定では停止状態から始まります。
+
 ## 素材
 
 [表紙](cover.png)・[ロゴ](mark.svg)・[光の静止画](light.png)・[描画](light.js)・[スタイル](style.css)・[記事と操作](board.js) は本作で制作。オリジナル部分は [MIT](../../LICENSE) です。
