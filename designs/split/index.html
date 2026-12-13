@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split — Running widgets</title>
+<link rel="stylesheet" href="split.css">
+<script defer src="split.js"></script>
+<header><a href="#overview" class="logo"><i></i>Split</a>
+<nav aria-label="デザイン仕様"><a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a></nav></header>
+<main>
+<div id="overview">
+<h1>Running widgets</h1><p>ランニング計測のデモ。再開すると、距離と各メーターが連動します。</p>
+<div class="wall"></div>
+</div>
+<section class="spec" id="palette"><h2>配色</h2>
+<div class="row colors">
+<div style="background:#101010;color:white">パネル<br>#101010</div>
+<div style="background:#303030;color:white">目盛り<br>#303030</div>
+<div style="background:#FF601D;color:black">操作・現在値<br>#FF601D</div>
+<div style="background:#BDBDBD;color:black">単位・補足<br>#BDBDBD</div>
+<div style="background:#FFFFFF;color:black">計測値<br>#FFFFFF</div>
+</div></section>
+<section class="spec" id="type"><h2>書体</h2>
+<div class="row"><div><strong>12:48</strong>Arial Bold · 計測値 56px</div><div><h3>Morning run</h3>Arial Bold · 見出し 24px</div><div>ランニング<br>システム標準 · 本文 16px</div></div></section>
+<section class="spec" id="layout"><h2>寸法</h2>
+<div class="row"><div>パネルの角丸<b>32px</b></div><div>内側の余白<b>20px</b></div><div>パネルの間隔<b>6px</b></div><div>操作の高さ<b>44px 以上</b></div></div><p>パネル幅 240px のとき。狭い画面では2列に切り替えます。</p></section>
+<section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
+<section class="spec" id="components"><h2>コンポーネント</h2>
+<p>目標距離はすべての画面に反映されます。計測中は一時停止してから変更できます。</p>
+<form>
+<div role="group" aria-label="目標距離の候補"><button type="button">3 km</button><button type="button">5 km</button><button type="button">10 km</button></div>
+<label>目標距離（1〜42 km）<input type="number" min="1" max="42" required value="5"></label>
+<button class="primary">適用</button>
+</form><p role="status"></p>
+</section>
+<section class="spec" id="example"><h2>画面例</h2>
+<p>モーニングラン · サンプルデータ</p><div class="wall"></div></section>
+<section class="spec" id="usage"><h2>使用ルール</h2>
+<ul><li>計測時間と心拍数を先頭に固定し、値が変わっても単位の位置を保つ。</li><li>オレンジは主操作と現在値に使い、選択中の項目にはチェックも付ける。</li><li>目標に達しても計測を続け、進捗の目盛りは満杯で止める。</li><li>リセット前に確認を挟み、目標距離は残す。</li></ul></section>
+</main>
+<dialog aria-labelledby="question"><h3 id="question">計測をリセットしますか？</h3><p>時間と距離をゼロに戻します。</p><form method="dialog"><button value="cancel">キャンセル</button><button class="primary" value="reset">リセット</button></form></dialog>
+</html>
