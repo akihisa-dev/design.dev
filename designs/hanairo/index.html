@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanairo — 花のメッセージカード</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="flowers.js"></script>
+<script defer src="card.js"></script>
+<main>
+  <header id="overview">
+    <div><small>✳　FLOWER STATIONERY</small><h1>Hanairo</h1>
+      <p>花のメッセージカード</p><a class="primary" href="#example">カードを作る</a>
+    </div>
+    <canvas width="1440" height="960" role="img"></canvas>
+  </header>
+  <nav aria-label="目次">
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+    <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+    <button id="mode" aria-label="ダークモード" aria-pressed="false">◐</button>
+  </nav>
+  <section class="spec" id="palette"><h2>配色</h2><div class="swatches"></div></section>
+  <section class="spec" id="type"><h2>書体</h2><div class="grid">
+    <div><em>Hanairo</em>Georgia Italic · 56–112 px</div>
+    <div><strong>花の便り</strong>游明朝 · 32 px</div>
+    <div><b>カードを作る</b>ヒラギノ角ゴ · 16 px</div>
+  </div></section>
+  <section class="spec" id="layout"><h2>寸法</h2><div class="grid">
+    <div>カード比率 <strong>3 × 2</strong></div><div>操作の高さ <strong>46 px</strong></div><div>項目の間隔 <strong>24 px</strong></div>
+  </div></section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <article class="group" id="actions"><h3>ボタン</h3><div class="row"><button class="primary" data-save>PNGを保存</button><button disabled>保存不可</button></div></article>
+    <article class="group" id="inputs"><h3>入力と選択</h3><div class="fields"></div></article>
+    <article class="group" id="navigation"><h3>ナビゲーション</h3><div class="patterns row"></div></article>
+    <article class="group" id="feedback"><h3>通知とダイアログ</h3><div><button data-reset>初期状態に戻す</button><p role="status"></p></div></article>
+    <article class="group" id="data"><h3>データ表示</h3><output></output></article>
+  </section>
+  <section class="spec" id="example"><h2>画面例</h2>
+    <div class="editor">
+      <canvas width="1440" height="960" role="img"></canvas>
+      <div><div class="patterns row"></div><div class="fields"></div>
+        <div class="row"><button class="primary" data-save>PNGを保存</button><button data-reset>初期状態に戻す</button></div>
+        <p role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <p>花は対角に束ね、中央は挨拶とひと言のために空けます。群青と紫黒には生成りの文字、生成りには群青の文字を使います。</p>
+    <p>朱赤と桃色は花びらに、金は花芯と細い罫線に使います。選んだ台紙には印と下線を付けます。</p>
+  </section>
+</main>
+<dialog aria-labelledby="confirm"><form method="dialog">
+  <h3 id="confirm">カードを初期状態に戻しますか？</h3>
+  <p>選んだ台紙と入力したメッセージが元に戻ります。</p>
+  <div class="row"><button value="cancel" autofocus>キャンセル</button><button class="primary" value="ok">戻す</button></div>
+</form></dialog>
