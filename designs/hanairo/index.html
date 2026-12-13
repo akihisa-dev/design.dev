@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hanairo — 花のメッセージカード</title>
+<link rel="stylesheet" href="../../board/logo.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="flowers.js"></script>
 <script defer src="card.js"></script>
@@ -14,7 +15,7 @@
     <canvas width="1440" height="960" role="img"></canvas>
   </header>
   <nav aria-label="目次">
-    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#logo">ロゴ</a><a href="#icons">アイコン</a>
     <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
     <button id="mode" aria-label="ダークモード" aria-pressed="false">◐</button>
   </nav>
@@ -27,6 +28,13 @@
   <section class="spec" id="layout"><h2>寸法</h2><div class="grid">
     <div>カード比率 <strong>3 × 2</strong></div><div>操作の高さ <strong>46 px</strong></div><div>項目の間隔 <strong>24 px</strong></div>
   </div></section>
+  <section class="spec" id="logo" style="--logo-paper:#143c70;--logo-ink:#fff8e9;--display:Georgia,serif;--logo-font:italic 400"><h2>ロゴ</h2>
+    <div class="logo-samples">
+      <div><img src="mark.svg" alt="Hanairoのシンボル"></div>
+      <div><img src="mark.svg" alt="">Hanairo</div>
+    </div>
+    <a class="logo-file" href="mark.svg" download="Hanairo-mark.svg">シンボルを保存（SVG）</a>
+  </section>
   <section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
   <section class="spec" id="components"><h2>コンポーネント</h2>
     <article class="group" id="actions"><h3>ボタン</h3><div class="row"><button class="primary" data-save>PNGを保存</button><button disabled>保存不可</button></div></article>

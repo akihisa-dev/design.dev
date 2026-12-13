@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Flux</title>
+  <path fill="#25134d" d="M4 57C21 38 5 1 45 6L61 8C22 10 38 54 4 57Z"/>
+  <path fill="#9349df" d="M21 59C40 48 27 20 55 18C37 27 55 52 21 59Z"/>
+  <circle cx="53" cy="46" r="5" fill="#f0478a"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Nerina</title>
+  <path fill="#c64b71" d="M32 41Q10 25 32 3Q54 25 32 41"/>
+  <path fill="#ec897a" d="M28 42Q5 40 3 16Q25 18 28 42M36 42Q59 40 61 16Q39 18 36 42"/>
+  <path fill="none" stroke="#14344c" stroke-width="4" stroke-linecap="round" d="M6 48Q19 53 32 49T58 48M21 57Q32 60 43 56"/>
+</svg>

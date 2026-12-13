@@ -104,6 +104,7 @@
 
 #overview { overflow: clip; border-bottom: 1px solid var(--line); }
 .hero { position: relative; height: clamp(378px, 40vw, 590px); }
+[data-scene="dark"] #logo { --logo-paper: #191919; --logo-ink: #fff; }
 [data-scene="dark"] img[src="mark.svg"] { filter: invert(1); }
 .signature { font-weight: 700; letter-spacing: .15em; }
 .intro { padding-bottom: 1%; }

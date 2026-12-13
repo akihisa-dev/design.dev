@@ -38,7 +38,7 @@
   }
   const sections = [
     ['palette', '配色', 'Color palette'], ['type', '書体', 'Typography'],
-    ['layout', '寸法', 'Layout'], ['icons', 'アイコン', 'Icons'],
+    ['layout', '寸法', 'Layout'], ['logo', 'ロゴ', 'Logo'], ['icons', 'アイコン', 'Icons'],
     ['components', 'コンポーネント', 'Components'], ['example', '画面例', 'Example'],
     ['usage', '使用ルール', 'Guidelines'],
   ];
@@ -131,6 +131,11 @@
       ${section('palette', palette, `<button id="copy-all">${icon('copy')}CSSをコピー</button>`)}
       ${section('type', type)}
       ${section('layout', layout)}
+      ${section('logo', `<div class="logo-samples">
+      <div><img src="mark.svg" alt="${t.name}のシンボル"></div>
+      <div><img src="mark.svg" alt="">${t.name}</div>
+    </div>
+    <a class="logo-file" href="mark.svg" download="${t.name}-mark.svg">シンボルを保存（SVG）</a>`)}
       ${section('icons', icons, '<small>24 px ・ 選択で SVG をコピー</small>')}
       ${section('components', components)}
       ${section('example', example)}

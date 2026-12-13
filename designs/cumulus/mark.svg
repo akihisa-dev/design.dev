@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cumulus</title>
+  <circle cx="47" cy="18" r="14" fill="#ffa66b"/>
+  <path fill="#446b9d" d="M15 54a13 13 0 0 1-1-26 17 17 0 0 1 33 2 12 12 0 1 1 2 24Z"/>
+  <path fill="#95bdec" d="M2 41a13 13 0 0 1 12-13 17 17 0 0 1 32-1Q25 27 15 54A13 13 0 0 1 2 41"/>
+</svg>

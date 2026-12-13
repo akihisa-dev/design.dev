@@ -3,10 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Split — Running widgets</title>
+<link rel="stylesheet" href="../../board/logo.css">
 <link rel="stylesheet" href="split.css">
 <script defer src="split.js"></script>
 <header><a href="#overview" class="logo"><i></i>Split</a>
-<nav aria-label="デザイン仕様"><a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a></nav></header>
+<nav aria-label="デザイン仕様"><a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#logo">ロゴ</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a></nav></header>
 <main>
 <div id="overview">
 <h1>Running widgets</h1><p>ランニング計測のデモ。再開すると、距離と各メーターが連動します。</p>
@@ -24,6 +25,13 @@
 <div class="row"><div><strong>12:48</strong>Arial Bold · 計測値 56px</div><div><h3>Morning run</h3>Arial Bold · 見出し 24px</div><div>ランニング<br>システム標準 · 本文 16px</div></div></section>
 <section class="spec" id="layout"><h2>寸法</h2>
 <div class="row"><div>パネルの角丸<b>32px</b></div><div>内側の余白<b>20px</b></div><div>パネルの間隔<b>6px</b></div><div>操作の高さ<b>44px 以上</b></div></div><p>パネル幅 240px のとき。狭い画面では2列に切り替えます。</p></section>
+<section class="spec" id="logo" style="--logo-paper:#101010;--logo-ink:#ffffff;"><h2>ロゴ</h2>
+    <div class="logo-samples">
+      <div><img src="mark.svg" alt="Splitのシンボル"></div>
+      <div><img src="mark.svg" alt="">Split</div>
+    </div>
+    <a class="logo-file" href="mark.svg" download="Split-mark.svg">シンボルを保存（SVG）</a>
+</section>
 <section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
 <section class="spec" id="components"><h2>コンポーネント</h2>
 <p>目標距離はすべての画面に反映されます。計測中は一時停止してから変更できます。</p>

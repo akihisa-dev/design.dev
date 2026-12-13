@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Koppa</title>
+  <path fill="#bd4935" d="M11 24a21 21 0 0 1 42 0Z"/>
+  <rect x="4" y="28" width="56" height="14" rx="3" fill="#276254"/>
+  <rect x="16" y="46" width="32" height="14" rx="3" fill="#db9b3e"/>
+</svg>

@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flux — インクの壁紙エディター</title>
+<link rel="stylesheet" href="../../board/logo.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="ink.js"></script>
 <script defer src="studio.js"></script>
@@ -12,7 +13,7 @@
   <a href="#example" class="primary">壁紙を作る</a></div>
 </header>
 <nav aria-label="目次">
-  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#logo">ロゴ</a><a href="#icons">アイコン</a>
   <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
 </nav>
 <main>
@@ -23,6 +24,13 @@
 <section class="spec" id="layout"><h2>寸法</h2><div class="grid">
   <div>操作の高さ <b>48 px</b></div><div>操作間の余白 <b>12 px</b></div><div>本文の最大幅 <b>1120 px</b></div>
 </div></section>
+<section class="spec" id="logo" style="--logo-paper:#eee7ff;--logo-ink:#25134d;"><h2>ロゴ</h2>
+    <div class="logo-samples">
+      <div><img src="mark.svg" alt="Fluxのシンボル"></div>
+      <div><img src="mark.svg" alt="">Flux</div>
+    </div>
+    <a class="logo-file" href="mark.svg" download="Flux-mark.svg">シンボルを保存（SVG）</a>
+</section>
 <section class="spec" id="icons"><h2>アイコン</h2><div class="row"></div></section>
 <section class="spec" id="components"><h2>コンポーネント</h2>
   <article id="actions" class="group"><h3>ボタン</h3><div class="row"><a class="primary" href="#example">壁紙を作る</a><button disabled>保存中…</button></div></article>

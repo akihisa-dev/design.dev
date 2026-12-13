@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parallax — 投影シーンの編集</title>
+<link rel="stylesheet" href="../../board/logo.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="studio.js"></script>
 <main>
@@ -15,23 +16,30 @@
     <div class="strip"><span class="mono">PREVIEW</span><span>光環</span><span>傾き −28°</span><span>光量 80%</span><a href="#scene">編集を試す</a></div>
   </header>
   <nav aria-label="ボード"></nav>
-  <section id="color"><h2>配色</h2><div class="colors"></div></section>
-  <section id="type"><h2>書体</h2>
+  <section class="spec" id="color"><h2>配色</h2><div class="colors"></div></section>
+  <section class="spec" id="type"><h2>書体</h2>
     <div class="samples"><div><strong>Parallax</strong>Helvetica Neue · 400</div>
     <div><b>投影シーン</b>システム書体 · 600</div><div><b class="mono">−28°　80%</b>等幅 · 400</div></div>
   </section>
-  <section id="size"><h2>寸法</h2><div class="samples">
+  <section class="spec" id="size"><h2>寸法</h2><div class="samples">
     <div><i style="width:8px"></i>間隔 8 px</div><div><i style="width:24px"></i>内側の余白 24 px</div><div><i style="width:44px"></i>操作領域 44 px 以上</div>
   </div></section>
-  <section id="icons"><h2>アイコン</h2><div class="symbols"></div></section>
-  <section id="parts"><h2>コンポーネント</h2><div class="editor"></div></section>
-  <section id="scene"><h2>画面例</h2>
+  <section class="spec" id="logo" style="--logo-paper:#101214;--logo-ink:#f4f6fa;"><h2>ロゴ</h2>
+    <div class="logo-samples">
+      <div><img src="mark.svg" alt="Parallaxのシンボル"></div>
+      <div><img src="mark.svg" alt="">Parallax</div>
+    </div>
+    <a class="logo-file" href="mark.svg" download="Parallax-mark.svg">シンボルを保存（SVG）</a>
+  </section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div class="symbols"></div></section>
+  <section class="spec" id="parts"><h2>コンポーネント</h2><div class="editor"></div></section>
+  <section class="spec" id="scene"><h2>画面例</h2>
     <article>
       <div class="projection"><div class="mono">DOME / <span>光環</span></div></div>
       <div class="editor"></div>
     </article>
   </section>
-  <section id="rules"><h2>使用ルール</h2>
+  <section class="spec" id="rules"><h2>使用ルール</h2>
     <p>投影画像と操作面を分け、光量を上げても数値の背景は暗く保つ。</p>
     <p>傾きは水平を 0° とし、時計回りを正とする。光量は投影画像だけに適用する。</p>
     <p>選択中のシーンには下線を引く。朱色は変更を確定する操作と調整位置に使う。</p>

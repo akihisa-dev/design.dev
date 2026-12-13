@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Relay</title>
+  <path fill="none" stroke="#087a75" stroke-width="7" d="M10 44 32 14l22 30"/>
+  <g fill="#112f38">
+  <circle cx="10" cy="44" r="9"/>
+  <circle cx="54" cy="44" r="9"/>
+  </g>
+  <circle cx="32" cy="14" r="10" fill="#0cc9ad"/>
+</svg>

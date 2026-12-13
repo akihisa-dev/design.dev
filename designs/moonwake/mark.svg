@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Moonwake</title>
+  <path fill="#eff8ff" d="M48 33A22 22 0 0 1 23 3a21 21 0 1 0 25 30"/>
+  <path fill="none" stroke="#89bdff" stroke-width="4" stroke-linecap="round" d="M4 46Q11 41 18 46T32 46T46 46T60 46M18 56Q25 61 32 56T46 56"/>
+</svg>

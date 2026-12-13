@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Koppa 木片の配色帳</title>
+<link rel="stylesheet" href="../../board/logo.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="wood.js"></script>
 <script defer src="board.js"></script>
@@ -15,7 +16,7 @@
   <div id="art" role="img" aria-label="朱、緑、黄、青、白木の順で重なる木片"></div>
 </header>
 <nav aria-label="目次">
-  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+  <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#logo">ロゴ</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
 </nav>
 <main>
 <section class="spec" id="palette"><h2>配色</h2><div id="swatches"></div></section>
@@ -25,6 +26,13 @@
 <div>下から順に重ねます。<p>本文　システム標準 16px / 1.7</p></div>
 </div></section>
 <section class="spec" id="layout"><h2>寸法</h2><div class="row" id="sizes"></div></section>
+<section class="spec" id="logo" style="--logo-paper:#f7f4eb;--logo-ink:#272923;"><h2>ロゴ</h2>
+    <div class="logo-samples">
+      <div><img src="mark.svg" alt="Koppaのシンボル"></div>
+      <div><img src="mark.svg" alt="">Koppa</div>
+    </div>
+    <a class="logo-file" href="mark.svg" download="Koppa-mark.svg">シンボルを保存（SVG）</a>
+</section>
 <section class="spec" id="icons"><h2>アイコン</h2><div class="row" id="symbols"></div></section>
 <section class="spec" id="components"><h2>コンポーネント</h2>
 <div class="grid">
