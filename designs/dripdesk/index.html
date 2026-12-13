@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dripdesk — ハンドドリップの計量と抽出タイマー</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="desk.js"></script>
+<main>
+  <header id="overview"><h1>Dripdesk<span>.</span></h1><p>ハンドドリップの計量と抽出タイマー</p></header>
+  <div class="stage" id="live"></div>
+  <nav aria-label="目次">
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+    <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+    <button id="mode" aria-label="ダークモード" aria-pressed="false">◐</button>
+  </nav>
+  <section class="spec" id="palette"><h2>配色</h2><div class="grid colors"></div></section>
+  <section class="spec" id="type"><h2>書体</h2><div class="grid">
+    <div><strong>Dripdesk.</strong>Helvetica Neue · Bold</div>
+    <div><strong>抽出開始</strong>ヒラギノ角ゴ · 16 px</div>
+    <div><strong class="mono">03:24</strong>Menlo · 等幅数字</div>
+  </div></section>
+  <section class="spec" id="layout"><h2>寸法</h2><div class="grid">
+    <div>パネルの角丸<strong>20 px</strong></div><div>パネル間隔<strong>12 px</strong></div><div>操作の高さ<strong>44 px 以上</strong></div>
+  </div></section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div class="grid"></div></section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <p>豆の量を変えると、選んだ比率に合わせて湯量が変わります。</p>
+    <div class="stage" id="trial"></div>
+  </section>
+  <section class="spec" id="example"><h2>画面例</h2><p>抽出終了後の計量パネルと記録票</p>
+    <div class="stage" id="sample"></div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <p>オレンジは選択中の目盛りや動作中の印に使い、状態を文字でも示します。</p>
+    <p>抽出中と一時停止中は分量を固定します。終了時に停止時間を除いた抽出時間を記録します。</p>
+    <p>記録は各パネルに直近の1件を表示し、ページを閉じるか再読み込みすると消えます。画面例では初期の見本に戻ります。</p>
+  </section>
+</main>
+<template>
+  <div class="desk">
+    <div class="panel dose">
+      <label>豆の量 <small>10–30 g</small>
+        <b><input type="number" value="18" min="10" max="30" required> g</b>
+      </label>
+      <div class="steps"><button aria-label="豆を1 g減らす" data-icon="減らす"></button><button aria-label="豆を1 g増やす" data-icon="増やす"></button></div>
+      <div class="error" role="alert"></div>
+    </div>
+    <div class="panel water"><b>湯量 <small>WATER</small></b>
+      <div class="display"><canvas width="384" height="144" aria-hidden="true"></canvas><output></output>g</div>
+      <div class="ratios" role="group" aria-label="豆と湯の比率"><button>1:15</button><button>1:16</button><button>1:17</button></div>
+    </div>
+    <div class="panel clock">
+      <div class="dial"><canvas width="420" height="420" aria-hidden="true"></canvas><i></i></div>
+      <div class="timer"><b role="status"></b><strong class="mono">00:00</strong>
+        <div class="actions"><button class="primary"></button><button class="end">終了</button></div>
+      </div>
+    </div>
+    <div class="panel printer"><b>抽出記録 <small>LOG</small></b><div class="slot"></div>
+      <div class="paper" aria-live="polite"></div>
+    </div>
+  </div>
+</template>
+<dialog aria-labelledby="question"><h3 id="question">抽出を終了しますか？</h3>
+  <p>前の記録は今回の結果に置き換わります。</p>
+  <form method="dialog"><button value="cancel">戻る</button> <button value="save" class="primary">終了して記録</button></form>
+</dialog>
+</html>
