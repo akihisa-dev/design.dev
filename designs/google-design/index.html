@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Design — Independent study</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="light.js"></script>
+<script defer src="board.js"></script>
+<header>
+  <a class="brand" href="#overview"><img src="mark.svg" alt=""><span><b>Google</b> Design</span></a>
+  <small>Independent study</small>
+  <button id="mode" aria-label="ダークモード" aria-pressed="false">◐</button>
+  <button data-open="search" aria-label="記事を検索"></button>
+  <button data-open="saved" aria-label="保存した記事"></button>
+  <button data-open="menu" aria-label="目次"></button>
+</header>
+<main>
+  <section id="overview" class="lead">
+    <div>
+      <p class="kicker">Spotlight <span></span> Branding</p>
+      <h1 lang="en">Google in<br>the AI era</h1>
+      <p>四色の光は、AI が応答する瞬間をどう伝えるか。</p>
+      <div class="row"><button class="primary" data-read="0">特集を読む</button><button data-save="0"></button></div>
+    </div>
+    <div><div class="light"><canvas width="900" height="900" role="img" aria-label="青から緑、黄、赤へと光が重なるねじれた帯"></canvas><button id="play"></button></div>
+      <div class="row" id="states" role="group" aria-label="応答の動きの見本">
+        <button>聞き取り</button><button>処理中</button><button>応答</button>
+      </div></div>
+  </section>
+  <nav aria-label="ボードの目次"></nav>
+  <section class="spec" id="palette"><h2>配色</h2>
+    <h3>光の混ざり方</h3>
+    <p>明るい端を白に寄せた場合と、隣の色相にずらした場合を比べます。色の値は本作の試作です。</p>
+    <div id="bands"></div><div class="row" id="mix"><button>白へ</button><button>色相をずらす</button></div>
+    <div id="colors"></div><div class="row"><button id="variables">CSS 変数をコピー</button><span>比率は見本の文字と背景のコントラスト</span></div>
+  </section>
+  <section class="spec lead" id="type">
+    <div><h2>書体</h2><h3>Google Sans Flex</h3>
+      <p>欧文見出し 760 ／ 本文 400<br>和文はヒラギノ角ゴシック、Noto Sans JP の順で表示。</p>
+      <label>試し書き<input id="sample" maxlength="18" value="Aa" autocomplete="off"></label>
+      <div id="axes"></div><button id="reset">初期値に戻す</button>
+    </div>
+    <div><div id="proof"><span>Aa</span></div><p id="reading" lang="en">Google Design · Reading at 16px</p><button id="fontCopy">書体の CSS をコピー</button></div>
+  </section>
+  <section class="spec" id="layout"><h2>寸法</h2>
+    <div class="grid">
+      <article><div class="diagram columns"></div><h3>2 列 ／ 1 列</h3>特集は左右を等分。画面幅 720px 以下で縦に並べます。</article>
+      <article><div class="diagram square"></div><h3>1 : 1</h3>特集の図版は正方形。左右の余白は画面幅の約 4.17%、最小 20px。</article>
+      <article><div class="diagram size"></div><h3>48 × 48 px</h3>アイコンは 24px。周囲に 12px ずつ操作できる余白を取ります。</article>
+    </div>
+  </section>
+  <section class="spec" id="logo"><h2>ロゴ</h2>
+    <div class="logos"><div><img src="mark.svg" alt="四つの扇形で組んだ吹き出しと D"></div>
+    <div class="brand"><img src="mark.svg" alt=""><span><b>Google</b> Design</span></div></div>
+    <p>記事と対話を表す吹き出しに、Design の頭文字を重ねた研究用のマークです。</p>
+    <a href="mark.svg" download>SVG をダウンロード</a>
+  </section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div id="symbols"></div></section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <div class="grid">
+      <div class="group" id="actions"><h3>ボタン</h3><div class="row"><button class="primary" data-read="1">記事を読む</button><button data-save="1"></button></div><p>Making Google Sans Flex</p></div>
+      <div class="group" id="inputs"><h3>入力と選択</h3><form id="find"><label>記事を検索<input type="search" placeholder="例　書体" aria-describedby="error"></label><output id="error"></output><button class="primary">検索</button></form></div>
+      <div class="group" id="navigation"><h3>ナビゲーション</h3><div class="row"><button data-open="menu">目次</button><button data-open="saved">保存した記事</button></div></div>
+      <div class="group" id="feedback"><h3>通知とダイアログ</h3><button id="clear">保存をすべて解除</button><p>保存先はこのページ内です。再読み込みで消えます。</p></div>
+      <div class="group" id="data"><h3>データ表示</h3><output id="count"></output><meter min="0" aria-label="保存した割合"></meter></div>
+    </div>
+  </section>
+  <section class="spec" id="example">
+    <h2>画面例</h2><div class="row"><h3 lang="en">Library</h3><button data-open="search" aria-label="記事を検索"></button><button data-open="saved" aria-label="保存した記事"></button></div>
+    <div id="filters" class="row"></div><div class="grid" id="stories"></div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <div class="grid">
+      <article><h3>色は図版に集める</h3>本文は単色の面に置きます。四色の重なりは光や立体を見せる場所に限ります。</article>
+      <article><h3>形でも状態を伝える</h3>選択中の分類にはチェックを添えます。保存するとしおりの輪郭が塗りに変わります。</article>
+      <article><h3>動きを止めても読める</h3>光の見本と記事の操作を分けます。動きを減らす設定では静止画から始めます。</article>
+    </div>
+    <p><a href="style.css" download>スタイルシート</a>　<a href="OFL.txt">フォントライセンス</a>　<a href="#overview">先頭へ</a></p>
+    <p><a href="https://design.google/" target="_blank" rel="noopener">Google Design</a> の公開記事をもとにした非公式のデザイン研究です。図版と日本語の解説は本作のために制作しました。</p>
+  </section>
+</main>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="閉じる"></button></div><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+</html>
