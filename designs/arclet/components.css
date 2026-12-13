@@ -1,0 +1,34 @@
+#controls { display:grid; grid-template-columns:1.65fr 1fr; gap:4%; margin-top:32px }
+#controls figure { position:sticky; top:84px; align-self:start }
+#tiles { position:relative; aspect-ratio:3/2 }
+#tiles svg, #sheet svg { display:block; width:100%; height:auto }
+#tiles button { position:absolute; transition:box-shadow var(--transition) }
+#tiles button:is(:hover,:focus-visible) { box-shadow:inset 0 0 0 3px white,inset 0 0 0 6px #142647; outline:none }
+#tiles button:active { background:#ffffff55 }
+#controls figcaption, #sheet figcaption { padding-block:14px; font-size:14px }
+.tools section { padding:16px 0; border-top:1px solid var(--line); scroll-margin-top:84px }
+.tools h3 { margin-bottom:10px; font-size:14px }
+.tools section > div, #save form { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.tools button, #save button {
+  display:inline-flex; gap:8px; align-items:center; justify-content:center; min-height:44px;
+  padding:8px 13px; border:1px solid var(--border); font-size:14px; font-weight:600;
+  border-radius:0 24px 0 0; transition:background var(--transition),border-radius var(--transition);
+}
+.tools button:enabled:hover, #save button:hover { text-decoration:underline; border-radius:0 0 24px 0 }
+.tools button:enabled:active, #save button:active { transform:translateY(2px) }
+.tools button[aria-pressed=true], .tools #export, #save button[value=save] {
+  background:var(--primary); color:var(--on-primary); border-color:transparent;
+}
+.tools button[aria-pressed=true]::before { content:"✓" }
+.tools output { display:block; overflow-wrap:anywhere }
+.tools output, #data p { font:14px/1.6 var(--mono) }
+#save { padding:28px; max-width:min(94vw,430px) }
+#save p { margin:16px 0 }
+#save form { justify-content:flex-end }
+#sheet { background:var(--soft); padding:4% 9% 7% }
+#sheet div { box-shadow:0 15px 26px #10203c24 }
+@media(max-width:800px) {
+  #controls { grid-template-columns:1fr; gap:12px }
+  #controls figure { position:static }
+  #sheet { padding:0 0 20px; background:none }
+}
