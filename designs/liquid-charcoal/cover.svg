@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="white"/>
+  <g transform="translate(398 132) scale(2.02)">
+  <defs>
+    <linearGradient id="carbon" x1="0" y1="0" x2=".68" y2=".68">
+      <stop stop-color="#eee"/><stop offset=".48" stop-color="#929294"/><stop offset="1" stop-color="#19191b"/>
+    </linearGradient>
+    <radialGradient id="ink" cx=".18" cy=".65" r=".82">
+      <stop stop-color="#37373a"/><stop offset="1" stop-color="#070708"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#carbon)" d="M36 164A91 91 0 0 1 164 36Z"/>
+  <path fill="url(#ink)" d="M172 45Q192 70 192 108V136A43 43 0 1 1 119 98Z"/>
+  </g>
+  <text x="608" y="641" text-anchor="middle" letter-spacing="15" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="300" font-size="72">liquid charcoal</text>
+</svg>

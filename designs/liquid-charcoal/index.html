@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Charcoal</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="ink.js"></script>
+<header>
+  <a href="#overview" aria-label="先頭"><img src="mark.svg" width="38" height="38" alt=""></a>
+  <nav><a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#logo">ロゴ</a><a href="#icons">アイコン</a><a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a></nav>
+</header>
+<main>
+  <div id="overview">
+    <div>
+      <h1 lang="en">liquid charcoal</h1>
+      <p>液体木炭のスケッチツール</p>
+      <div class="controls">
+        <div class="choices" role="group" aria-label="筆の質感">
+          <button aria-pressed="true">濡れ筆</button><button aria-pressed="false">乾き筆</button>
+        </div>
+        <label>濃度<input type="range" min="5" max="100" value="98"><output>98%</output></label>
+      </div>
+    </div>
+    <canvas width="1000" height="1000" aria-label="筆先から滴が落ちる円の試し描き"></canvas>
+  </div>
+  <section class="spec" id="palette"><h2>配色</h2>
+    <div class="tones">
+      <div style="--tone:#111113">木炭 <code>#111113</code></div>
+      <div style="--tone:#59595D">鉛 <code>#59595D</code></div>
+      <div style="--tone:#CECED1">灰 <code>#CECED1</code></div>
+      <div style="--tone:#F6F6F7">霧 <code>#F6F6F7</code></div>
+      <div style="--tone:#FFFFFF">紙 <code>#FFFFFF</code></div>
+    </div>
+  </section>
+  <section class="spec" id="type"><h2>書体</h2><div class="pair">
+    <div><strong>Charcoal</strong>Helvetica Neue · Light 300</div>
+    <div><b>濃度と筆圧</b>ヒラギノ角ゴシック · 16px / 1.7</div>
+  </div></section>
+  <section class="spec" id="layout"><h2>寸法</h2><div class="pair">
+    <div><i style="width:8px"></i>基本間隔　8 px</div><div><i style="width:48px"></i>ボタン高　48 px</div>
+  </div></section>
+  <section class="spec" id="logo"><h2>ロゴ</h2><div class="pair logos">
+    <a href="cover.svg"><img src="cover.svg" alt="Liquid Charcoal 組みロゴ"></a>
+    <a href="mark.svg"><img src="mark.svg" alt="斜めに開いた円と滴のシンボル"></a>
+  </div></section>
+  <section class="spec" id="icons"><h2>アイコン</h2><div class="icons">
+    <span><svg viewBox="0 0 24 24"><path id="drop" d="M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2ZM8 15q0 3 3 4"/></svg>濃度</span>
+    <span><svg viewBox="0 0 24 24"><path id="pen" d="M9 14 19 3q3-2 2 1l-8 13M9 14C4 14 7 19 2 21q10 1 11-4Z"/></svg>筆</span>
+    <span><svg viewBox="0 0 24 24"><path id="undo" d="m8 4-6 6 6 6M3 10h13a5 5 0 0 1 0 10h-5"/></svg>戻す</span>
+    <span><svg viewBox="0 0 24 24"><path id="clear" d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>消去</span>
+  </div></section>
+  <section class="group" id="components"><h2>コンポーネント</h2><div>
+    <form><label>筆の太さ <input type="number" min="1" max="80" required value="24" aria-describedby="hint"> px</label>
+      <button class="solid">適用</button></form>
+    <p id="hint" role="status">1〜80 の整数で指定してください。</p>
+    <div class="sample"></div>
+  </div></section>
+  <section class="group" id="example"><h2>画面例</h2><div class="studio">
+    <div class="bar"><span><svg><use href="#pen"/></svg>試し描き</span>
+      <button id="back" disabled><svg><use href="#undo"/></svg>戻す</button>
+      <button id="erase" disabled><svg><use href="#clear"/></svg>消去</button>
+    </div>
+    <canvas width="1200" height="700" tabindex="0" aria-label="画用紙" aria-describedby="keys"></canvas>
+    <div id="tools"></div>
+    <p id="keys">指やマウスで描けます。キーボードでは画用紙に移動し、矢印で移動、スペースで描画の開始と停止。</p>
+    <div role="status" id="status">白紙</div>
+    <dialog aria-labelledby="question"><h3 id="question">すべての線を消しますか？</h3>
+      <form method="dialog"><button>キャンセル</button><button class="solid" value="clear">すべて消去</button></form>
+    </dialog>
+  </div></section>
+  <section class="spec" id="usage"><h2>使用ルール</h2><div>線の濃度を比較できるよう、画用紙は白に固定します。<br>選択中の筆は黒い面とチェックで示します。<br>小さな表示には文字を外したシンボルを使います。</div></section>
+</main>
+</html>
