@@ -1,0 +1,95 @@
+* {box-sizing:border-box}
+body {
+  --paper:#faf7f0; --ink:#183c42; --accent:#922f20; --line:#74888977;
+  margin:0; background:var(--paper); color:var(--ink);
+  font:15px/1.7 "Hiragino Sans",sans-serif;
+}
+body.dark {--paper:#0a181d; --ink:#f8eddb; --accent:#ffab91; color-scheme:dark}
+header,.exhibit,#show {
+  --ink:#f8eddb; --accent:#ffab91; --paper:#070f13;
+  background:radial-gradient(ellipse at 72% 90%,#183c42,transparent 47%),#070f13;
+  color:var(--ink);
+}
+header {
+  display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  padding:2% max(5%,(100% - 1200px)/2) 3%;
+}
+.intro {text-align:center; grid-row:span 2}
+small {font:12px Arial; letter-spacing:.28em}
+h1,em {font:italic clamp(56px,10vw,136px)/1 Georgia,serif; letter-spacing:-.055em; margin:24px 0}
+.intro p {letter-spacing:.24em; margin:0 0 36px}
+#art svg {display:block; width:100%; height:clamp(420px,48vw,700px)}
+#caption {font:16px Georgia,"Hiragino Mincho ProN",serif; letter-spacing:.13em}
+.pager,.row,nav,#icons span {display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+.pager,nav,#show .row {justify-content:center}
+button,.primary,input {
+  border:1px solid currentColor; background:none; color:inherit; font:inherit;
+  min-height:44px; padding:8px 22px; border-radius:32px;
+}
+button,a {cursor:pointer; touch-action:manipulation; transition:background .25s,color .25s,transform .2s}
+a {color:inherit; text-decoration:none; display:inline-block}
+.primary,button[aria-pressed=true] {background:var(--ink); color:var(--paper); border-color:transparent}
+header .primary,.exhibit .primary {background:var(--accent)}
+button:disabled {opacity:.45; cursor:default}
+button[data-icon],#mode {padding:0; width:44px; line-height:1; font-size:22px}
+[data-icon] svg,.row svg,#works b svg {width:22px; height:22px; stroke:currentColor; stroke-width:1.4; fill:none; vertical-align:middle}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+@media(hover:hover) {
+  button:enabled:hover,a.primary:hover {box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--accent)}
+  nav a:hover {text-decoration:underline; text-underline-offset:6px}
+}
+button:enabled:active,a:active {transform:scale(.94)}
+nav {position:sticky; top:0; z-index:2; background:var(--paper); border-bottom:1px solid var(--line); padding:10px; gap:0 24px}
+nav a {padding:10px 0; font-size:14px}
+.spec {width:min(90%,1120px); margin:auto; padding:56px 0; border-bottom:1px solid var(--line); counter-increment:section}
+.spec,.group {scroll-margin-top:70px}
+h2 {margin:0 0 32px; font:normal clamp(32px,5vw,60px) Georgia,serif; letter-spacing:-.03em}
+h2:before {content:counter(section,decimal-leading-zero); font:14px Georgia; margin-right:18px; color:var(--accent)}
+.grid {display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+i,code,em,strong,#layout b {display:block}
+i {height:100px; margin-bottom:10px; border-radius:50% 50% 0 0 / 24px 24px 0 0}
+em,strong {height:72px; font-size:56px}
+strong {font-size:18px; line-height:72px}
+#layout b {font:32px Georgia}
+.group {display:grid; grid-template-columns:24% 1fr; align-items:center; padding:24px 0; border-top:1px solid var(--line)}
+h3 {font-size:17px; font-weight:500; overflow-wrap:anywhere}
+input {border-radius:0; border-width:0 0 1px; width:min(55vw,320px)}
+[aria-invalid=true],#error {color:var(--accent)}
+ol {margin:0; padding-left:24px}
+ol:has(li:only-child) {list-style:none; padding:0}
+.exhibit {padding:5%; border-radius:4px}
+.exhibit .row {justify-content:space-between; margin-top:20px}
+.exhibit h3,#show h3 {font:32px Georgia,"Hiragino Mincho ProN",serif; margin:0}
+#hint {color:#b5d5d4; margin-bottom:28px}
+#works button {border:1px solid #97c5c577; padding:12px 5px 20px; border-radius:160px 160px 4px 4px; background:#070f13; color:#f8eddb}
+#works button[aria-pressed=true] {border-color:var(--accent); background:#183c42}
+#works b {display:block; font-weight:400; color:var(--accent); margin-top:6px}
+#works b svg {margin-right:6px}
+dialog {padding:32px; border:1px solid var(--line); background:var(--paper); color:var(--ink); max-width:94vw}
+dialog::backdrop {background:#030b10cf}
+#show {width:600px; text-align:center}
+#show form {text-align:right}
+#stage svg {height:min(60dvh,105vw); max-width:100%}
+@media(max-width:760px) {
+  header {grid-template-columns:1fr; padding:36px 0 24px; background-position:center}
+  .intro {grid-row:auto}
+  h1 {margin:8px 0; font-size:72px}
+  .intro p {margin:0; font-size:13px}
+  .intro .primary {margin-top:16px}
+  #art svg {height:min(103vw,460px)}
+  nav {gap:0 14px; padding:4px 10px}
+  .spec,.group {scroll-margin-top:105px}
+  .spec {padding:36px 0}
+  .grid,.group {grid-template-columns:1fr}
+  #colors {grid-template-columns:repeat(2,1fr); font-size:13px}
+  #works button {display:grid; align-items:center; grid-template-columns:40% 1fr; border-radius:80px 4px 4px 80px; padding:0}
+  #works button>svg {grid-row:span 2}
+  #works span {align-self:end}
+  #works b {align-self:start}
+  .row {gap:12px}
+  dialog {padding:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  button,a {transition:none}
+  button:enabled:active,a:active {transform:none; text-decoration:underline}
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nerina — 水中静物画の展示編集</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="gallery.js"></script>
+<main>
+  <header id="overview">
+    <div class="intro">
+      <small>AQUATIC STILL LIFE</small>
+      <h1>Nerina</h1>
+      <p>水中静物画の展示編集</p>
+      <a class="primary" href="#example">展示を組む　↘</a>
+    </div>
+    <div id="art" role="img"></div>
+    <div class="pager">
+      <button aria-label="前の作品" data-icon="前へ"></button>
+      <span aria-live="polite" id="caption"></span>
+      <button aria-label="次の作品" data-icon="次へ"></button>
+    </div>
+  </header>
+  <nav aria-label="目次">
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+    <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+    <button id="mode" aria-label="ダークモード" aria-pressed="false">☾</button>
+  </nav>
+  <section class="spec" id="palette"><h2>Color palette</h2><div class="grid" id="colors"></div></section>
+  <section class="spec" id="type"><h2>Typography</h2>
+    <div class="grid"><div><em>Nerina</em>Georgia Italic · 56–136 px</div>
+    <div><strong>展示を組む</strong>ヒラギノ角ゴ · 14–18 px</div>
+    <div><strong><small>NO. 01</small></strong>Arial · 12 px · 字間 0.28 em</div></div>
+  </section>
+  <section class="spec" id="layout"><h2>Layout</h2><div class="grid">
+    <div>操作の高さ <b>44 px</b></div><div>作品間の余白 <b>20 px</b></div><div>本文の最大幅 <b>1120 px</b></div>
+  </div></section>
+  <section class="spec" id="icons"><h2>Icons</h2><div class="row"></div></section>
+  <section class="spec" id="components"><h2>Components</h2>
+    <article class="group" id="actions"><h3>ボタン</h3>
+      <div class="row"><button class="primary" id="add">展示に追加</button><button id="undo" disabled>取り消す</button><span id="count" role="status"></span></div>
+    </article>
+    <article class="group" id="inputs"><h3>入力と選択</h3>
+      <div><label>展示名　<input maxlength="24" value="水中花" aria-describedby="error"></label>
+      <div id="error" role="alert"></div></div>
+    </article>
+    <article class="group" id="navigation"><h3>ナビゲーション</h3><div class="row" id="pick"></div></article>
+    <article class="group" id="feedback"><h3>通知とダイアログ</h3><div class="row"><button id="clear">選択を解除</button><span role="status" id="notice"></span></div></article>
+    <article class="group" id="data"><h3>データ表示</h3><ol></ol></article>
+  </section>
+  <section class="spec" id="example"><h2>Example</h2>
+    <div class="exhibit">
+      <small>NERINA　 /　 COLLECTION</small>
+      <div class="row"><h3></h3><button id="open" class="primary">展示を見る</button></div>
+      <p id="hint">作品を選んだ順に展示します。もう一度押すと外れます。</p>
+      <div class="grid" id="works"></div>
+    </div>
+  </section>
+  <section class="spec" id="usage"><h2>Guidelines</h2>
+    <p>作品の背景は深い青緑で統一し、花や魚の上に操作部を重ねません。</p>
+    <p>選択した作品には展示順の番号とチェックを添えます。外すと後続の番号が繰り上がります。</p>
+    <p>展示名と選択はページを開いている間だけ保持します。</p>
+  </section>
+</main>
+<dialog id="reset" aria-labelledby="question">
+  <h3 id="question">すべての作品を展示から外しますか？</h3>
+  <form method="dialog" class="row"><button autofocus>戻る</button><button value="yes" class="primary">すべて外す</button></form>
+</dialog>
+<dialog id="show" aria-label="展示">
+  <form method="dialog"><button>閉じる</button></form><h3></h3>
+  <div id="stage"></div>
+  <div class="row"><button aria-label="前の展示作品" data-icon="前へ"></button><span role="status"></span><button aria-label="次の展示作品" data-icon="次へ"></button></div>
+</dialog>
+</html>
