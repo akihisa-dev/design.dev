@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facet — 宝石のカットと照明</title>
+<link rel="stylesheet" href="facet.css">
+<main>
+<header id="overview"><h1>Facet</h1><p>宝石の輪郭と光の向きを変えて、反射の模様を見比べます。</p></header>
+<nav aria-label="目次"></nav>
+<section id="palette" class="spec"><h2>配色</h2><div class="row"></div></section>
+<section id="type" class="spec"><h2>書体</h2><div class="row">
+<div><strong>Marquise</strong><p>Helvetica Neue · 32 px</p></div>
+<div><output>35°</output><p>等幅数字 · 40 px</p></div>
+<div>光の向き<p>ヒラギノ角ゴ · 16 px</p></div></div></section>
+<section id="layout" class="spec"><h2>寸法</h2><div class="row">
+<div>操作面 <b>48 px</b></div><div>パネルの角 <b>24 px</b></div><div>内側の余白 <b>24 px</b></div></div></section>
+<section id="icons" class="spec"><h2>アイコン</h2><div class="row"></div></section>
+<section id="components" class="spec"><h2>コンポーネント</h2><div class="row"></div></section>
+<section id="example" class="spec"><h2>画面例</h2><div class="studio">
+<div class="bar"><b>Facet</b><span>Cut studio</span><button class="reset">初期化</button></div>
+<div class="cuts" role="group" aria-label="カット"></div>
+<div class="stage">
+<div class="dial"><canvas width="700" height="700" role="img"></canvas></div>
+<strong></strong><span class="label"></span>
+</div>
+<div class="panel"><b>照明</b><div class="lights" role="group" aria-label="照明"></div>
+<label>光の向き<output></output><input type="range" min="0" max="359" value="35"></label>
+<label>回転角<output></output><input type="range" min="0" max="359" value="15"></label>
+<button class="save">比較に追加</button></div>
+<div class="tray" aria-live="polite"></div>
+</div></section>
+<section id="usage" class="spec"><h2>使用ルール</h2>
+<p>カットの違いを見るときは、光の向きと回転角を揃えます。光の違いを見るときは、カットを固定します。</p>
+<p>選択中の形には濃い背景とチェックを付けます。外周の印は光の向き、数値は時計回りの角度を示します。</p>
+<p>反射は比較用の模式図です。実物の輝きや品質の評価には使えません。</p></section>
+</main>
+<dialog aria-labelledby="question"><form method="dialog"><h2 id="question">比較を消去しますか？</h2><button>キャンセル</button> <button value="clear" class="save">消去</button></form></dialog>
+<div role="status"></div>
+<script src="facet.js"></script>
+</html>
