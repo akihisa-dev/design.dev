@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tangle — 作業を選ぶ集中タイマー</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="timer.js"></script>
+<main>
+  <header id="overview">
+    <img class="knot" src="knot.webp" alt="">
+    <div class="intro">
+      <h1><img src="mark.svg" alt="">Tangle</h1>
+      <p>作業を選ぶ集中タイマー</p>
+      <a class="solid" href="#example">タイマーを試す</a>
+    </div>
+    <small>FOCUS TIMER　/　25:00</small>
+  </header>
+  <nav aria-label="目次">
+    <a href="#palette">配色</a><a href="#type">書体</a><a href="#layout">寸法</a><a href="#icons">アイコン</a>
+    <a href="#components">コンポーネント</a><a href="#example">画面例</a><a href="#usage">使用ルール</a>
+  </nav>
+  <section class="spec" id="palette"><h2>配色</h2><div class="row" id="colors"></div></section>
+  <section class="spec" id="type"><h2>書体</h2>
+    <div class="row">
+      <div><strong>25:00</strong>Helvetica Neue / 500<br>残り時間・等幅数字</div>
+      <div><h3>原稿を読み返す</h3>ヒラギノ角ゴ / 16px<br>作業名・操作</div>
+      <div><small>FOCUS TIMER</small><br>Menlo / 13px<br>補足情報</div>
+    </div>
+  </section>
+  <section class="spec" id="layout"><h2>寸法</h2>
+    <div class="row samples"><div><i></i>選択環　20px</div><div><i></i>操作部　高さ 48px</div><div><i></i>パネル　角丸 32px</div></div>
+  </section>
+  <section class="spec" id="icons"><h2>アイコン</h2>
+    <div class="row" id="symbols"></div>
+  </section>
+  <section class="spec" id="components"><h2>コンポーネント</h2>
+    <div class="row">
+      <div><h3>時間の選択</h3><div class="times"></div></div>
+      <div><h3>作業の追加</h3><button id="add">＋ 作業を追加</button><p role="status" id="notice"></p></div>
+      <div><h3>操作の状態</h3><button class="solid" id="toggle">開始</button> <button disabled>リセット</button></div>
+    </div>
+  </section>
+  <section class="spec" id="example"><h2>画面例</h2>
+    <div class="demo">
+      <div class="panel">
+        <h3><img src="mark.svg" alt="">Tangle</h3>
+        <div id="tasks" role="group" aria-label="作業"></div>
+        <div class="times"></div>
+        <div id="clock">
+          <span role="status" id="state">開始前</span>
+          <strong role="timer">25:00</strong>
+        </div>
+        <div class="actions"><button id="start" class="solid">開始</button><button id="reset" disabled>リセット</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="spec" id="usage"><h2>使用ルール</h2>
+    <ul>
+      <li>作業名は折り返して全文を表示し、選択した一件の丸に印を入れる。</li>
+      <li>計測中と一時停止中は作業と時間を固定する。変更するときはリセットする。</li>
+      <li>残り時間は数字と円弧で示し、終了時は「完了」と表示する。</li>
+    </ul>
+  </section>
+</main>
+<dialog aria-labelledby="title">
+  <form novalidate>
+    <h3 id="title">画面例に作業を追加</h3>
+    <label>作業名<input required maxlength="36" aria-describedby="error" autofocus></label>
+    <p id="error" role="alert"></p>
+    <button type="button" id="cancel">キャンセル</button> <button class="solid">追加</button>
+  </form>
+</dialog>
+</html>
